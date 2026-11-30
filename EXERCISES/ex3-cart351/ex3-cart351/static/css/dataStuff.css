@@ -262,18 +262,49 @@ footer {
     animation: galaxyMove 4s infinite;
 }
 
-/* @keyframes galaxyMove {
+@keyframes galaxyMove {
 
     /* original position */
-0%,
-100% {
-    transform: translateY(0px);
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    /* move the star upwards */
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
-/* move the star upwards */
-50% {
-    transform: translateY(-20px);
-}
+/* QUERY six - milky way */
+
+.rain {
+
+    /* set the basic shape of each raindrop */
+    position: absolute;
+    width: 3px;
+    height: 20px;
+
+    /* round the edges of each raindrop */
+    border-radius: 3px;
+
+    /* add a falling animation */
+    animation: rainFall 2s linear infinite;
 }
 
-*/
+@keyframes rainFall {
+
+    /* start from the original position */
+    0% {
+        transform: translateY(-100px);
+    }
+
+    /* move the raindrop downwards */
+    100% {
+        transform: translateY(100px);
+    }
+}
+
+#childOne:has(.rain) {
+    overflow: hidden;
+}

@@ -164,7 +164,7 @@ def six():
                                                 ]}
                                             ]
                                             }).sort("weather",1)
-     return({"results":results,"weahter":weather})
+     return({"results":results,"weather":weather})
 
 app.run(debug = True)
 

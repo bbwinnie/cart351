@@ -84,7 +84,7 @@ window.onload = function () {
         }
         case "six": {
           console.log("six")
-          // TODO
+          displayRain(resJSON);
           break;
         }
         default: {
@@ -574,7 +574,7 @@ window.onload = function () {
     }
   }
 
-  /*******************QUERY SIX***************************/
+  /*******************QUERY FIVE***************************/
   function displayMilkyWay(resultObj) {
     // reset the data points
     dataPoints = [];
@@ -677,6 +677,109 @@ window.onload = function () {
     }
   }
 
+  /*******************QUERY SIX***************************/
+  function displayRain(resultObj) {
+    // reset the data points
+    dataPoints = [];
 
+    //get the data from mongoBD
+    let resultSet = resultObj.results;
 
+    /*******************set the background***************************/
+
+    //set the background
+    document.querySelector("#parent-wrapper").style.background = "#192638";
+
+    //set the description
+    description.textContent = "EMOTIONAL RAIN";
+    description.style.color = "white";
+
+    //set the height
+    document.querySelector("#childOne").style.height = "600px";
+
+    /*******************map days to colors***************************/
+
+    //store days and their colors
+    let coloredWeather = {};
+
+    //get all possible weather types
+    let possibleWeather = resultObj.weather;
+
+    //define a color for each wather types
+    let possibleColors = [
+      "#7773B8", // stormy
+      "#629EDB", // raining
+      "#F5D58B", // sunny
+      "#A1B5C8", // cloudy
+      "#9EDCE9", // clear
+      "#FFFFFF", // snowing
+      "#858B9C", // grey
+      "#C6BEDB"  // fog
+    ]
+
+    //loop through all possible weather types
+    for (let i = 0; i < possibleWeather.length; i++) {
+
+      //assign a color to each waether
+      coloredWeather[possibleWeather[i]] = possibleColors[i];
+    }
+
+    /*******************create the rain***************************/
+
+    //get the width of the visualization
+    let skyWidth = window.innerWidth - 100;
+
+    //calculate the space between each star
+    let spacing = skyWidth / resultSet.length;
+
+    //loop through all the query results
+    for (let i = 0; i < resultSet.length; i++) {
+      //create a raindrop for each data point
+      dataPoints.push(
+        new myDataPoint(
+          resultSet[i].dataId,
+          resultSet[i].day,
+          resultSet[i].weather,
+          resultSet[i].start_mood,
+          resultSet[i].after_mood,
+          resultSet[i].after_mood_strength,
+          resultSet[i].event_affect_strength,
+          resultSet[i].event_name,
+          //map to the weather to its color...
+          coloredWeather[resultSet[i].weather],
+          //last parameter is where should this go...
+          document.querySelector("#childOne"),
+          //which css style///
+          "rain"
+        )
+      );
+
+      // place the stars from left to right
+      let xPos = i * spacing;
+
+      //create a diagonal line
+      let yPos = Math.random() * 550;
+
+      //update the position of each rain
+      dataPoints[i].update(xPos, yPos);
+
+      /******************set the appearance**********************/
+
+      let rainHeight = resultSet[i].after_mood_strength * 5;
+
+      dataPoints[i].container.style.height = rainHeight + "px";
+
+      /******************rain animation**********************/
+
+      //set the falling speed based on event affect strength
+      let duration = 5 - resultSet[i].event_affect_strength * 0.4;
+
+      //create a random animation delay
+      let delay = Math.random() * 5;
+
+      //apply the animation
+      dataPoints[i].container.style.animationDuration = duration + "s";
+      dataPoints[i].container.style.animationDelay = -delay + "s";
+    }
+  }
 }
