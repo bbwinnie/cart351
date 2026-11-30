@@ -244,3 +244,36 @@ footer {
         transform: translateY(-60px) scaleY(1.6);
     }
 }
+
+
+/* QUERY Five - milky way */
+
+.galaxy {
+
+    /* set the basic shape */
+    position: absolute;
+    width: 4px;
+    height: 4px;
+
+    /* create a small round star */
+    border-radius: 50%;
+
+    /* add a floating animation */
+    animation: galaxyMove 4s infinite;
+}
+
+/* @keyframes galaxyMove {
+
+    /* original position */
+0%,
+100% {
+    transform: translateY(0px);
+}
+
+/* move the star upwards */
+50% {
+    transform: translateY(-20px);
+}
+}
+
+*/

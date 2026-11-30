@@ -79,7 +79,7 @@ window.onload = function () {
 
         case "five": {
           console.log("five")
-          // TODO
+          displayMilkyWay(resJSON);
           break;
         }
         case "six": {
@@ -571,6 +571,109 @@ window.onload = function () {
       dataPoints[i].container.style.animationDuration = duration + "s";
       dataPoints[i].container.style.animationDelay = delay + "s";
 
+    }
+  }
+
+  /*******************QUERY SIX***************************/
+  function displayMilkyWay(resultObj) {
+    // reset the data points
+    dataPoints = [];
+
+    //get the data from mongoBD
+    let resultSet = resultObj.results;
+
+    /*******************set the background***************************/
+
+    //set the background
+    document.querySelector("#parent-wrapper").style.background = "#090e24";
+
+    //set the description
+    description.textContent = "EMOTIONAL MILKY WAY";
+    description.style.color = "white";
+
+    //set the height
+    document.querySelector("#childOne").style.height = "600px";
+
+    /*******************map days to colors***************************/
+
+    //store days and their colors
+    let coloredDays = {};
+
+    //assign a color to each day
+    coloredDays["Monday"] = '#9fcbff';
+    coloredDays["Tuesday"] = '#E1b6f6';
+
+    /*******************create the milky way***************************/
+
+    //get the width of the visualization
+    let skyWidth = window.innerWidth - 100;
+
+    //calculate the space between each star
+    let spacing = skyWidth / resultSet.length;
+
+    //loop through all the query results
+    for (let i = 0; i < resultSet.length; i++) {
+      //create a star for each data point
+      dataPoints.push(
+        new myDataPoint(
+          resultSet[i].dataId,
+          resultSet[i].day,
+          resultSet[i].weather,
+          resultSet[i].start_mood,
+          resultSet[i].after_mood,
+          resultSet[i].after_mood_strength,
+          resultSet[i].event_affect_strength,
+          resultSet[i].event_name,
+          //map to the aftermood ...
+          coloredDays[resultSet[i].day],
+          //last parameter is where should this go...
+          document.querySelector("#childOne"),
+          //which css style///
+          "galaxy"
+        )
+      );
+
+
+      // place the stars from left to right
+      let xPos = i * spacing;
+
+      //create a diagonal line
+      let yPos = 450 - (i / resultSet.length) * 300;
+
+      //generate a random offset
+      let randomY = Math.random() * 160 - 80;
+
+      //add the offset to the y position
+      yPos = yPos + randomY;
+
+      //update the position of each star
+      dataPoints[i].update(xPos, yPos);
+
+      /*******************set the appearance***************************/
+
+      //set the brightness based on event affect strength
+      let brightness = resultSet[i].event_affect_strength / 10;
+
+      dataPoints[i].container.style.opacity = brightness;
+
+      //generate a random star size
+      let starSize = Math.random() * 5 + 2;
+
+      //set the width and height
+      dataPoints[i].container.style.width = starSize + "px";
+      dataPoints[i].container.style.height = starSize + "px";
+
+      /*******************milky way animation***************************/
+
+      //set the animation duration
+      let duration = 4;
+
+      //create a continuous floating movement
+      let delay = i * 0.02;
+
+      //apply the animation
+      dataPoints[i].container.style.animationDuration = duration + "s";
+      dataPoints[i].container.style.animationDelay = -delay + "s";
     }
   }
 
