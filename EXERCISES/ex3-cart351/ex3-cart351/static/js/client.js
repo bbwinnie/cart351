@@ -67,9 +67,10 @@ window.onload = function () {
          ****/
         case "three": {
           console.log("three")
-          // TODO
+          displayStarField(resJSON);
           break;
         }
+
         case "four": {
           console.log("four")
           // TODO
@@ -311,11 +312,11 @@ window.onload = function () {
     for (let i = 0; i < possibleDays.length; i++) {
       coloredDays[possibleDays[i]] = possibleColors[i];
     }
-/* for through each result
-1: create a new MyDataPoint object and pass the properties from the db result entry to the object constructor
-2: set the color using the coloredDays object associated with the resultSet[i].day
-3:  put into the dataPoints array.
-**/
+    /* for through each result
+    1: create a new MyDataPoint object and pass the properties from the db result entry to the object constructor
+    2: set the color using the coloredDays object associated with the resultSet[i].day
+    3:  put into the dataPoints array.
+    **/
     //set background of parent ... for fun ..
     document.querySelector("#parent-wrapper").style.background =
       "rgba(255,0,0,.4)";
@@ -359,5 +360,95 @@ window.onload = function () {
     document.querySelector("#childOne").style.height = `${yPos + CELL_SIZE}px`;
   } //function
 
-  /***********************************************/
+  /*******************QUERY THREE***************************/
+
+  function displayStarField(resultObj) {
+
+    //reset the data points
+    dataPoints = [];
+
+    //get the data from mongoBD
+    let resultSet = resultObj.results;
+
+    /*******************map moods to colors***************************/
+
+    //store moods and their color
+    let coloredMoods = {};
+
+    //get all possible positive moods
+    let possibleMoods = resultObj.moods;
+
+    //define a color for each positive mood
+    let possibleColors = [
+      "#FFDF96", // happy
+      "#F4C5DB", // neutral
+      "#A9DCEB", // calm
+      "#C9B9FF", // serene
+      "#FFFFFF"  // well
+    ]
+
+    //loop through all possible moods
+    for (let i = 0; i < possibleMoods.length; i++) {
+
+      //assign a color to each mood
+      coloredMoods[possibleMoods[i]] = possibleColors[i];
+    }
+
+    /*******************set the background***************************/
+
+    //set the background
+    document.querySelector("#parent-wrapper").style.background = "#101a35";
+
+    //set the description
+    description.textContent = "POSITIVE MOOD STARFIELD";
+    description.style.color = "white";
+
+    //set the height
+    document.querySelector("#childOne").style.height = "600px";
+
+    /*******************create the stars***************************/
+
+    for (let i = 0; i < resultSet.length; i++) {
+      dataPoints.push(
+        new myDataPoint(
+          resultSet[i].dataId,
+          resultSet[i].day,
+          resultSet[i].weather,
+          resultSet[i].start_mood,
+          resultSet[i].after_mood,
+          resultSet[i].after_mood_strength,
+          resultSet[i].event_affect_strength,
+          resultSet[i].event_name,
+          //map to the aftermood ...
+          coloredMoods[resultSet[i].after_mood],
+          //last parameter is where should this go...
+          document.querySelector("#childOne"),
+          //which css style///
+          "star"
+        )
+      );
+
+      //random location
+      let xPos = Math.random() * (window.innerWidth - 100);
+      let yPos = Math.random() * 570;
+
+      dataPoints[i].update(xPos, yPos);
+
+      //set the star size as after mood strength
+      let starSize = resultSet[i].after_mood_strength * 2
+
+      dataPoints[i].container.style.width = starSize + "px";
+      dataPoints[i].container.style.height = starSize + "px";
+      /*******************animation and interaction***************************/
+
+      //generate a random animation duration
+      let duration = Math.random() * 3 + 2;
+
+      let delay = Math.random() * 4;
+
+      //set different twinkling speeds
+      dataPoints[i].container.style.animationDuration = duration + "s";
+      dataPoints[i].container.style.animationDelay = delay + "s";
+    }
+  }
 };

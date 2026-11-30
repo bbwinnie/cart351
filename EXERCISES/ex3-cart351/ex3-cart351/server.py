@@ -134,7 +134,7 @@ def three():
                                               {"after_mood":"calm"},
                                               {"after_mood":"serene"},
                                               {"after_mood":"well"}]})
-    return({"results":results,"mood":positive_moods})
+    return({"results":results,"moods":positive_moods})
 
 
 @app.route("/four")
