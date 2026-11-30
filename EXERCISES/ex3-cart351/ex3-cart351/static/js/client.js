@@ -73,7 +73,7 @@ window.onload = function () {
 
         case "four": {
           console.log("four")
-          // TODO
+          displayAurora(resJSON);
           break;
         }
 
@@ -451,4 +451,129 @@ window.onload = function () {
       dataPoints[i].container.style.animationDelay = delay + "s";
     }
   }
-};
+  /*******************QUERY FOUR***************************/
+
+  function displayAurora(resultObj) {
+
+    // reset the data points
+    dataPoints = [];
+
+    //get the data from mongoBD
+    let resultSet = resultObj.results;
+
+    /*******************set the background***************************/
+
+    //set the background
+    document.querySelector("#parent-wrapper").style.background = "#080e23";
+
+    //set the description
+    description.textContent = "EMOTIONAL AURORA";
+    description.style.color = "white";
+
+    //set the height
+    document.querySelector("#childOne").style.height = "600px";
+
+    /*******************map events to color***************************/
+
+    //store event and their colors
+    let coloredEvents = {};
+    //get all possible event names
+    let possibleEvents = resultObj.events;
+
+    //check all event names
+    console.log(possibleEvents)
+
+    //define a color for each positive mood
+    let possibleColors = [
+      "#53E3B4",
+      "#65D7D1",
+      "#75B6ED",
+      "#AA83E7",
+      "#829DE8",
+      "#E99ACB",
+      "#F0B5DE",
+      "#8BE4CA",
+      "#E99ACB",
+      "#98E5A9",
+      "#BCE89B",
+      "#9DE5E6",
+      "#777BD9",
+      "#F6D89D",
+      "#C9A7F2",
+      "#719CEB",
+      "#D889E8"
+    ]
+
+    //loop through all possible events
+    for (let i = 0; i < possibleEvents.length; i++) {
+
+      //assign a color to each mood
+      coloredEvents[possibleEvents[i]] = possibleColors[i];
+    }
+
+    /*******************create the aurora***************************/
+
+    //get the width of the visualization
+    let skyWidth = window.innerWidth - 100;
+
+    //calculate the space between each light
+    let spacing = skyWidth / resultSet.length;
+
+    //loop through all the query results
+    for (let i = 0; i < resultSet.length; i++) {
+      dataPoints.push(
+        new myDataPoint(
+          resultSet[i].dataId,
+          resultSet[i].day,
+          resultSet[i].weather,
+          resultSet[i].start_mood,
+          resultSet[i].after_mood,
+          resultSet[i].after_mood_strength,
+          resultSet[i].event_affect_strength,
+          resultSet[i].event_name,
+          //map to the aftermood ...
+          coloredEvents[resultSet[i].event_name],
+          //last parameter is where should this go...
+          document.querySelector("#childOne"),
+          //which css style///
+          "aurora"
+        )
+      );
+
+
+      //place the lights next to each other
+      let xPos = i * spacing;
+      let yPos = 200 + Math.sin(i * 0.01) * 80;
+
+      dataPoints[i].update(xPos, yPos);
+
+      //set the height based on mood strength
+      let lightHeight = resultSet[i].after_mood_strength * 20;
+
+      dataPoints[i].container.style.height = lightHeight + "px";
+
+      //set the opacity base on event affect strength
+      let brightness = resultSet[i].event_affect_strength / 10;
+
+      dataPoints[i].container.style.opacity = brightness;
+
+      //create a gradient for each light
+      dataPoints[i].container.style.background = "linear-gradient(transparent," + coloredEvents[resultSet[i].event_name] + ",transparent)";
+
+
+      /*******************aurora animation***************************/
+      //generate a random animation duration
+      let duration = 4;
+
+      let delay = i * 0.008;
+
+      //set different moving speeds and times
+      dataPoints[i].container.style.animationDuration = duration + "s";
+      dataPoints[i].container.style.animationDelay = delay + "s";
+
+    }
+  }
+
+
+
+}

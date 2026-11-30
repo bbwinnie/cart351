@@ -214,3 +214,33 @@ footer {
         opacity: 1;
     }
 }
+
+
+/* QUERY Four - Aurora */
+.aurora {
+
+    /* set the basic shape of each light */
+    position: absolute;
+    width: 3px;
+    height: 100px;
+
+    /* soften the edges of the light */
+    border-radius: 50%;
+
+    /* add a slow moving animation */
+    animation: auroraMove 5s infinite;
+}
+
+@keyframes auroraMove {
+
+    /* original position and height */
+    0%,
+    100% {
+        transform: translateY(0px) scaleY(1);
+    }
+
+    /* move up and stretch the light */
+    50% {
+        transform: translateY(-60px) scaleY(1.6);
+    }
+}
