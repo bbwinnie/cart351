@@ -1,0 +1,548 @@
+/**** General page style ***/
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #F6F3E9;
+    font-family: "Fredoka", sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/**** Header ***/
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: ceneter;
+    padding: 20px 50px;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+    color: #586D55;
+    margin: 0;
+}
+
+/**** Navigation ***/
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    transform: translateY(4px);
+}
+
+nav ul li {
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+nav li a {
+    display: block;
+    text-decoration: none;
+    color: #586D55;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+nav li a:hover {
+    color: #a2b89d;
+}
+
+/**** Main content ***/
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 25px
+}
+
+main:has(.intro) {
+    padding: 40px 0 0;
+}
+
+/**** Home page intro ***/
+
+.intro h2 {
+    font-family: "Fredoka", sans-serif;
+    font-size: 40px;
+    font-weight: 500;
+    color: #586D55;
+    text-align: center;
+    margin: 0 0 30px 0;
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    transform: translateY(150px);
+}
+
+.introContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+.textIntro {
+    font-family: "Fredoka", sans-serif;
+    font-size: 20px;
+    line-height: 1.9;
+    color: #77786e;
+    text-align: center;
+    margin: 0 0 35px 0;
+}
+
+/**** button - enter garden ***/
+.intro a {
+    font-family: "Fredoka", sans-serif;
+    display: inline-block;
+    background-color: #819F7E;
+    color: white;
+    text-decoration: none;
+    padding: 25px 45px;
+    border: radius 30px;
+    font-size: 20px;
+    font-weight: 500;
+    transition: background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.intro a:hover {
+    background-color: #668763;
+    transform: translateY(-3px);
+}
+
+/*** garden page ***/
+body:has(.plantCollect) {
+    height: 100vh;
+    overflow: hidden;
+}
+
+main:has(.plantColect) {
+    flex: 1;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 15px 25px;
+}
+
+.plantCollect {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    align-self: stretch;
+}
+
+.feelingContainer {
+    position: absolute;
+    top: 80px;
+    left: 30px;
+    z-index: 2;
+
+    width: 500px;
+    max-width: none;
+    height: auto;
+
+    background-color: #fffcf7;
+    border: 1px solid #D8D5CE;
+    border-radius: 15px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.feelingContainer h1 {
+    font-weight: 500;
+    font-size: 32px;
+    color: #256852;
+    margin: 0 0 8px 0;
+}
+
+.feelingContainer h2 {
+    font-size: 18px;
+    color: #777777;
+    font-weight: 300;
+    margin: 0 0 15px 0;
+}
+
+/*** feelingSelect ***/
+.feelingSelect fieldset {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feelingSelect legend {
+    font-weight: 500;
+    font-size: 22px;
+    color: #256852;
+    margin: 0 0 8px 0;
+}
+
+.feelingOption label {
+    display: block;
+    background-color: #f0f5ec;
+    border: 1px solid #d8d5ce;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.feelingOption input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.feelingOption input:checked+label {
+    background-color: #cfe5cc;
+    border-color: #819f6e;
+}
+
+.feelingOption label:hover {
+    background-color: #e0edda;
+    border-color: #819F7E;
+}
+
+/*** feeling range ***/
+.feelingRange input[type="range"] {
+    width: 100%;
+    accent-color: #819F7E;
+}
+
+.rangeLabels {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    font-size: 18px;
+    color: #819F7E;
+    margin: 0 0 8px 0;
+}
+
+.rangeTitle {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.rangeTitle label,
+.rangeTitle span {
+    font-weight: 500;
+    font-size: 22px;
+    color: #256852;
+    margin: 0 0 8px 0;
+}
+
+/*** feeling note ***/
+.feelingNote textarea {
+    width: 100%;
+    background-color: #fffcf7;
+    border: 1px solid #b5b0a8;
+    border-radius: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.feelingNote label {
+    font-weight: 500;
+    font-size: 22px;
+    color: #256852;
+    margin: 0 0 8px 0;
+}
+
+/***button***/
+#submitFeeling {
+    background-color: #256852;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: backgroud-color 0.3s ease;
+    border: none;
+    box-shadow: none;
+}
+
+#submitFeeling:hover {
+    background-color: #819F7E;
+    color: white;
+}
+
+/***  garden canvas ***/
+#p5gardenCanvas {
+    position: absolute;
+    top: 0px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 3px solid #819F7E;
+}
+
+main:has(.plantCollect) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 15px 25px;
+}
+
+/*** button for feeling form ***/
+#toggleForm {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    z-index: 3;
+
+    background-color: #256852;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#toggleForm:hover {
+    background-color: #819F7E;
+    color: white;
+}
+
+.feelingContainer {
+    transform: translateX(calc(-100% - 60px));
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0.35s;
+
+}
+
+.feelingContainer.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/*** flower canvas***/
+#p5FlowerCanvas {
+    margin-top: 10px;
+}
+
+#p5FlowerCanvas canvas {
+    display: block;
+}
+
+.flowerGround {
+    width: 100%;
+    height: 150px;
+    background-color: #A8D5A2;
+    flex: 1;
+}
+
+/***button for emotion records ***/
+#toggleRecords {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    z-index: 3;
+
+    background-color: #256852;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#toggleRecords:hover {
+    background-color: #819F7E;
+    color: white;
+}
+
+/*** emotion records panel ***/
+.emotionRecords {
+    position: absolute;
+    top: 80px;
+    right: 30px;
+    z-index: 3;
+
+    width: 600px;
+    max-width: calc(100% - 60px);
+    max-height: calc(100% - 110px);
+    overflow-y: auto;
+
+    background-color: #fffcf7;
+    border: 1px solid #D8D5CE;
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    transform: translateX(calc(100% + 60px));
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0.35s;
+}
+
+.emotionRecords.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/*** emotion records table ***/
+.emotionRecords h1 {
+    font-weight: 500;
+    font-size: 32px;
+    color: #256852;
+    margin: 0 0 8px 0;
+}
+
+.emotionRecords table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.emotionRecords th {
+    background-color: #e0edda;
+    color: #256852;
+    text-align: left;
+    padding: 12px;
+    font-weight: 500;
+}
+
+.emotionRecords td {
+    padding: 12px;
+    color: #77786e;
+    border-bottom: 1px solid #d8d5ce;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/*** Garden introduction ***/
+.gardenIntro {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    text-align: center;
+    padding: 15px 10px 10px;
+    background-color: #f6f3e9;
+    border-radius: 0;
+}
+
+.gardenIntro h1 {
+    font-size: 32px;
+    color: #586D55;
+    margin: 0 0 5px;
+    font-weight: 500;
+}
+
+.gardenIntro h2 {
+    font-size: 20px;
+    color: #667E70;
+    font-weight: normal;
+    margin: 0 0 5px;
+}
+
+.gardenIntro p {
+    font-size: 15px;
+    color: #8A9185;
+    margin: 0;
+}
+
+/***emotion color legend ***/
+
+.emotionLegend {
+    position: static;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 12px;
+}
+
+.gardenIntro .legendItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #8A9185;
+}
+
+.gardenIntro .colorDot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.gardenIntro .colorDot.happy {
+    background-color: #f5c0f0;
+}
+
+.gardenIntro .colorDot.sad {
+    background-color: #818cee;
+}
+
+.gardenIntro .colorDot.anxious {
+    background-color: #BFA2E8;
+}
+
+.gardenIntro .colorDot.calm {
+    background-color: #A9D8CF;
+}
+
+.gardenIntro .colorDot.angry {
+    background-color: #E79D98;
+}
+
+.gardenIntro .colorDot.hopeful {
+    background-color: #a9e5b1;
+}
+
+/*** flower infromation toopltip***/
+#flowerTooltip {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    background-color: #ffffff;
+    border: 2px solid #819f7e;
+    border-radius: 10px;
+    padding: 12px 15px;
+    max-width: 220px;
+    color: #28765E;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}

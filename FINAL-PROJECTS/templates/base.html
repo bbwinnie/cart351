@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Emotion Garden</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- each child page can load its own JS file here -->
+    {% block scriptblock %}{% endblock %}
+</head>
+
+<body>
+    <header>
+        <h1>Emotion Garden</h1>
+        <nav>
+            <ul>
+                <li> <a href="{{url_for('index')}}">Home </a> </li>
+                <li> <a href="{{url_for('garden')}}">Emotion Garden</a> </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <!-- page content from index.html or garden.html appears here -->
+        {% block content %}{% endblock %}
+    </main>
+</body>
+
+</html>

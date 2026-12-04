@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block scriptblock %}
+<script src="{{ url_for('static', filename='js/garden.js') }}" defer></script>
+<script src="{{url_for('static',filename='js/libraries/p5.min.js')}}"></script>
+<script src="{{url_for('static',filename='js/libraries/p5.sound.min.js')}}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="gardenIntro">
+    <h1>The Emotion Garden</h1>
+    <h2>Every feeling deserves a place to grow.</h2>
+    <p>Plant a feeling and watch it bloom.</p>
+
+    <div class="emotionLegend">
+        <div class="legendItem">
+            <span class="colorDot happy"></span>
+            <span>Happy</span>
+        </div>
+        <div class="legendItem">
+            <span class="colorDot sad"></span>
+            <span>Sad</span>
+        </div>
+        <div class="legendItem">
+            <span class="colorDot anxious"></span>
+            <span>Anxious</span>
+        </div>
+        <div class="legendItem">
+            <span class="colorDot calm"></span>
+            <span>Calm</span>
+        </div>
+        <div class="legendItem">
+            <span class="colorDot angry"></span>
+            <span>Angry</span>
+        </div>
+        <div class="legendItem">
+            <span class="colorDot hopeful"></span>
+            <span>Hopeful</span>
+        </div>
+    </div>
+</div>
+
+{#p5.js displays the interactive garden here#}
+<section class="plantCollect">
+    <div id="p5gardenCanvas">
+        {#the tooltip shows saved emotion information when hovering over a flower#}
+        <div id="flowerTooltip"> </div>
+    </div>
+
+    <button type="button" id="toggleForm"> 🌱 Plant My Feeling</button>
+
+
+    <div class="feelingContainer" id="feelingPanel">
+
+        {#user can select an emotion, choose its intensity, and leave a note#}
+        <form id="plantFeeling">
+
+            <h1> Plant Your Feeling</h1>
+            <h2>Every feeling deserves a place to grow.</h2>
+
+            <div class="feelingSelect">
+
+                <fieldset>
+                    <legend>How are you feeling today?</legend>
+
+                    <div class="feelingOption">
+                        <input type="radio" id="happy" name="feeling" value="Happy">
+                        <label for="happy">😊 Happy</label>
+                    </div>
+                    <div class="feelingOption">
+                        <input type="radio" id="sad" name="feeling" value="Sad">
+                        <label for="sad">😢 Sad</label>
+                    </div>
+                    <div class="feelingOption">
+                        <input type="radio" id="anxious" name="feeling" value="Anxious">
+                        <label for="anxious">😰 Anxious</label>
+                    </div>
+                    <div class="feelingOption">
+                        <input type="radio" id="calm" name="feeling" value="Calm">
+                        <label for="calm">😌 calm</label>
+                    </div>
+                    <div class="feelingOption">
+                        <input type="radio" id="angry" name="feeling" value="Angry">
+                        <label for="angry">😠 Angry</label>
+                    </div>
+
+                    <div class="feelingOption">
+                        <input type="radio" id="hopeful" name="feeling" value="Hopeful">
+                        <label for="hopeful">🌱 hopeful</label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="feelingRange">
+
+                <div class="rangeTitle">
+                    <label for="feelingStrength">How strong is this feeling?</label>
+                    <span id="strengthValue">0</span>
+                </div>
+
+                <div>
+                    <input type="range" id="feelingStrength" name="feelingStrength" min="0" max="10" value="0"
+                        step="1" />
+                </div>
+
+                <div class="rangeLabels">
+                    <span>Very weak</span>
+                    <span>Very strong</span>
+                </div>
+            </div>
+
+            <div class="feelingNote">
+                <label for="feelingNote">Would you like to leave a note?</label>
+                <textarea id="feelingNote" rows="4" cols="50" name="feelingNote"></textarea>
+            </div>
+
+            <div>
+                <input id="submitFeeling" type="submit" value="🌸Plant My Feeling" />
+            </div>
+        </form>
+
+    </div>
+
+    {#display the emotion records saved in the json file#}
+    <button type="button" id="toggleRecords"> 📖 Emotion Records</button>
+    <div class="emotionRecords" id="recordsPanel">
+        <h1> Emotion Records</h1>
+
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Feeling</th>
+                <th>Intensity</th>
+                <th>Note</th>
+            </tr>
+
+            {#use a loop to create a table row for each saved emotion#}
+            {%for emotion in emotions%}
+            <tr>
+                <td>{{emotion.timestamp[:16].replace("T", " ")}}</td>
+                <td>{{emotion.feeling}}</td>
+                <td>{{emotion.intensity}}</td>
+                <td>{{emotion.note if emotion.note else"None"}}</td>
+            </tr>
+            {%endfor%}
+
+        </table>
+
+    </div>
+
+
+</section>
+{% endblock %}
