@@ -5,7 +5,16 @@ from flask import Flask,render_template,url_for,request
 from dotenv import load_dotenv
 from flask_pymongo import PyMongo
 import json
+import random
 import os
+
+feelings = ["Happy","Sad","Anxious","Calm","Angry","Hopeful"]
+notes = ["I had a wonderful day.","I felt a liitle lonely today.",
+         "I am worried about my work.", "I enjoyed a peaceful afternoon.",
+         "Something made me frustrated.","I am looking forward to tomorrow.",]
+dates = ["2026-11-20T12:00:00Z","2026-11-25T12:00:00Z",
+         "2026-12-01T12:00:00Z","2026-12-04T12:00:00Z"]
+names =["Billy","Winnie","Lily","Alex","Sam"]
 
 load_dotenv()  # Load variables from .env and .flaskenv
 db_user = os.getenv('MONGODB_USERNAME')
@@ -45,6 +54,36 @@ def mygarden():
     #send emotions to the garden page
     return render_template("mygarden.html")
 
+@app.route('/insertData')
+def insertData():
+    print("here")
+    data =[]
+    for i in range(300):
+        a = random.randrange(0,6)
+        b = random.randrange(0,4)
+        c = random.randrange(1,11)
+        d = random.randrange(0,5)
+  
+        singleEntry ={}
+
+        singleEntry["name"] = names[d]
+        singleEntry["feeling"]=feelings[a]
+        singleEntry["intensity"] =c
+        singleEntry["note"]=notes[a]
+        singleEntry["timestamp"] = dates[b]
+        singleEntry["isDemo"] = True
+
+        data.append(singleEntry)
+
+    try:
+         # insert many works :)
+        result = emotionCollection.insert_many(data)
+        return {"inserted":"success","count":len(result.inserted_ids)}
+    except Exception as e:
+        print(e)
+        return {"inserted": "failed"},500
+
+
 #Get saved emotions from JSON
 @app.route('/getEmotions')
 def getEmotions():
@@ -59,7 +98,9 @@ def getEmotions():
 @app.route('/getMongoEmotions')
 def getMongoEmotions():
 
+    #get the feeling from the url
     feeling = request.args.get("feeling")
+    
     #create a MongoBD query
     query ={}
 
@@ -68,6 +109,16 @@ def getMongoEmotions():
 
     emotions = list(emotionCollection.find(query,{"_id":0}))
     return {"emotions":emotions}
+
+
+@app.route('/getMyEmotions')
+def getMyEmotions():
+    #get the visitor name from the url
+    name = request.args.get("name")
+
+    emotions = list(emotionCollection.find({"name":name},{"_id":0}))
+
+    return{"emotions":emotions}
 
 #receive emotion data from JS using a post request.
 #save the new emotion to the json file so it can be loaded later.
@@ -82,7 +133,7 @@ def saveEmotion():
 
     if not name:
         return {"saved": False,"error":"Name is required"},400
-    
+
     #create a new emotion record
     newEmotion = {
         "name":name,
@@ -106,6 +157,5 @@ def saveEmotion():
     jsonFile.close()
     emotionCollection.insert_one(newEmotion)
     return {"saved":True}
-    
 
 app.run(debug=True)
