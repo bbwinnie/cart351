@@ -15,7 +15,7 @@ let flowers = [];
 let leaves = [];
 
 let grassImg;
-let happyFlowerImg;
+let flowerImages = [];
 
 //set a flower color for each feeling
 const feelingColors = {
@@ -158,7 +158,18 @@ plantFeeling.addEventListener("submit", function (event) {
 
 function preload() {
     grassImg = loadImage("/static/image/grass.png");
-    happyFlowerImg = loadImage("/static/image/sunflower.png")
+
+    flowerImages = {
+        Happy: loadImage("/static/image/happy.png"),
+        Sad: loadImage("/static/image/sad.png"),
+        Anxious: loadImage("/static/image/anxious.png"),
+        Calm: loadImage("/static/image/calm.png"),
+        Angry: loadImage("/static/image/angry.png"),
+        Hopeful: loadImage("/static/image/hopeful.png"),
+    }
+
+    //
+
 }
 
 /**
@@ -222,11 +233,11 @@ function setup() {
 
     //console.log("Canvas size:", garden.clientWidth, garden.clientHeight);
 
-    //create initial leaves
-    createInitialLeaves();
+    // //create initial leaves
+    // createInitialLeaves();
 
-    //create initial flowers
-    createInitialFlowers();
+    // //create initial flowers
+    // createInitialFlowers();
 
     //load emotion json from Flask
     loadEmotion();
@@ -347,43 +358,26 @@ function drawFlowers() {
             displaySize = displaySize * f.pulse;
         }
 
-        if (f.isEmotionFlower) {
-            //draw the flower with its own growth
-            flower(f.x, f.y, displaySize, f.color, f.speed, f.petalCount, f.stage, f.isEmotionFlower);
-        } else {
-            push();
+        /**
+         * Pixel flower bend animation
+         * 
+         * I divided the flower image into horizontal slices
+         * and moved each slice using a sine wave.
+         * 
+         * the bottom stays fixed, while the top mvoes more to create a bending effect.
+         * 
+         * reference: 
+         * p5.js image() divide:
+         * https://editor.p5js.org/jeffThompson/sketches/oLiww5UE9?utm_source=chatgpt.com
+         * 
+         */
 
-            let flowerSize = 64 * displaySize;
+        let flowerSize = 64 * displaySize;
 
-            //calculate the wind using sine
-            let wind = sine(frameCount * 1 + f.x) * 8;
+        //draw the flower with its own growth
+        let flowerImg = flowerImages[f.feeling];
 
-            //move the origin to the bottom-left of the flower image
-            translate(f.x - flowerSize / 2, f.y + flowerSize / 2);
-
-            imageMode(CORNER);
-
-            //divide the image into horizontal slices
-            let sliceHeight = 4;
-
-            for (let sy = 0; sy < happyFlowerImg.height; sy += sliceHeight) {
-                let sh = min(sliceHeight, happyFlowerImg.height - sy);
-
-                //0 at the bottom,close to 1 at the top
-                let distanceFromButton = (happyFlowerImg.height - sy - sh / happyFlowerImg.height);
-
-                //upper slices move more than lower slices
-                let sway = wind * distanceFromButton * distanceFromButton;
-
-                let scale = flowerSize / happyFlowerImg.height;
-
-                //darw each slice at its new position
-                image(happyFlowerImg, sway, -flowerSize + sy * scale, flowerSize, sh * scale, 0, sy, happyFlowerImg.width, sh);
-            };
-
-            pop();
-        }
-
+        drawBendingFlower(flowerImg, f.x, f.y, flowerSize);
 
         //adding circle for new flower to help user see there flower
         if (f.stage === "growing" || f.stage === "pulsing") {
@@ -398,69 +392,103 @@ function drawFlowers() {
     }
 }
 
-//create 80 leaves across the whole garden
-function createInitialLeaves() {
+function drawBendingFlower(img, x, y, flowerSize) {
+    push();
 
-    //using grid spread the leaves across the cnanvas
-    let leafCols = 8;
-    let leafRows = 10;
+    //calculate the wind using sine
+    let wind = sin(frameCount * 1 + x) * 8;
 
-    for (let i = 0; i < 80; i++) {
+    //move the origin to the bottom-left of the flower image
+    translate(x - flowerSize / 2, y + flowerSize / 2);
 
-        //%gives the column number; floor() gives the row number
-        let col = i % leafCols;
-        let row = floor(i / leafCols);
+    imageMode(CORNER);
 
-        leaves.push({
-            x: (col + random(0.25, 0.75)) / leafCols,
-            y: (row + random(0.25, 0.75)) / leafRows,
-            size: random(0.7, 1),
-            angle: random(0, 360),
-            off: random(0, 100)
-        })
-    }
+    //divide the image into horizontal slices
+    let sliceHeight = 4;
+
+    for (let sy = 0; sy < img.height; sy += sliceHeight) {
+        let sh = min(sliceHeight, img.height - sy);
+
+        //0 at the bottom,close to 1 at the top
+        let distanceFromButton = (img.height - sy - sh) / img.height;
+
+        //upper slices move more than lower slices
+        let sway = wind * distanceFromButton * distanceFromButton;
+
+        let scale = flowerSize / img.height;
+
+        //darw each slice at its new position
+        image(img, sway, -flowerSize + sy * scale, flowerSize, sh * scale, 0, sy, img.width, sh);
+    };
+
+    pop();
 }
 
-//create 100 flowers across the whole garden
-function createInitialFlowers() {
 
-    let cols = 10;
-    let rows = 10;
+// //create 80 leaves across the whole garden
+// function createInitialLeaves() {
 
-    //find the size of one grid cell in pixels
-    let cellWidth = width / cols;
-    let cellHeight = height / rows;
+//     //using grid spread the leaves across the cnanvas
+//     let leafCols = 8;
+//     let leafRows = 10;
 
-    for (let i = 0; i < 100; i++) {
+//     for (let i = 0; i < 80; i++) {
 
-        let col = i % cols;
-        let row = floor(i / cols);
+//         //%gives the column number; floor() gives the row number
+//         let col = i % leafCols;
+//         let row = floor(i / leafCols);
 
-        //chose one random color
-        let randomColor = random(Object.values(feelingColors));
+//         leaves.push({
+//             x: (col + random(0.25, 0.75)) / leafCols,
+//             y: (row + random(0.25, 0.75)) / leafRows,
+//             size: random(0.7, 1),
+//             angle: random(0, 360),
+//             off: random(0, 100)
+//         })
+//     }
+// }
 
-        //chose random intensity 
-        let randomIntensity = random(0.45, 1);
+// //create 100 flowers across the whole garden
+// function createInitialFlowers() {
 
-        //create a lighter or darker version of the selected color
-        let flowerColor = lerpColor(
-            color("#ffffff"),
-            color(randomColor),
-            randomIntensity
-        );
+//     let cols = 10;
+//     let rows = 10;
 
-        flowers.push({
-            x: (col + random(0.25, 0.75)) * cellWidth,
-            y: (row + random(0.25, 0.75)) * cellHeight,
-            size: random(0.7, 1.4),
-            color: flowerColor,
-            growth: 1,
-            speed: randomIntensity,
-            petalCount: int(random(6, 13)),
-            stage: "spinning",
-        });
-    }
-}
+//     //find the size of one grid cell in pixels
+//     let cellWidth = width / cols;
+//     let cellHeight = height / rows;
+
+//     for (let i = 0; i < 100; i++) {
+
+//         let col = i % cols;
+//         let row = floor(i / cols);
+
+//         //chose one random color
+//         let randomColor = random(Object.values(feelingColors));
+
+//         //chose random intensity
+//         let randomIntensity = random(0.45, 1);
+
+//         //create a lighter or darker version of the selected color
+//         let flowerColor = lerpColor(
+//             color("#ffffff"),
+//             color(randomColor),
+//             randomIntensity
+//         );
+
+//         flowers.push({
+//             x: (col + random(0.25, 0.75)) * cellWidth,
+//             y: (row + random(0.25, 0.75)) * cellHeight,
+//             size: random(0.7, 1.4),
+//             color: flowerColor,
+//             growth: 1,
+//             speed: randomIntensity,
+//             petalCount: int(random(6, 13)),
+//             stage: "spinning",
+//         });
+//     }
+// }
+
 /**
  * Flower
  * Draw a flower that grows from small to big.
