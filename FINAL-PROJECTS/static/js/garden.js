@@ -10,22 +10,21 @@
  * - Moving Grass by maileenb: https://editor.p5js.org/maileenb/sketches/Dlyu4Sp6v
  */
 
-//store the flowers and leaves
+//store the flowers and flowerImages
 let flowers = [];
-let leaves = [];
-
-let grassImg;
 let flowerImages = [];
 
-//set a flower color for each feeling
-const feelingColors = {
-    Happy: '#ec4edd',
-    Sad: '#3043eb',
-    Anxious: '#792be6',
-    Calm: '#2fdaba',
-    Angry: '#c9382d',
-    Hopeful: '#81e054'
-};
+let grassImg;
+
+//set a flower wind speed for each feeling
+const feelingSpeed = {
+    Happy: 1.2,
+    Sad: 0.5,
+    Anxious: 2,
+    Calm: 0.3,
+    Angry: 1.8,
+    Hopeful: 0.8
+}
 
 //get the slider, the number display from HTML , form toggle button, feelingform , record button, panel form and records panel
 const feelingStrength = document.getElementById("feelingStrength");
@@ -74,22 +73,8 @@ plantFeeling.addEventListener("submit", function (event) {
     //get the intensity from the slider
     let intensity = Number(feelingStrength.value);
 
-    //map the intensity(0-10) to the flower's rotation speed
-    let speed = map(intensity, 0, 10, 0.45, 8);
-
     //map the intensity(0-10) to the flower's size
     let size = map(intensity, 0, 10, 0.7, 1.4);
-
-    //change flower color based on intensity
-    let baseColor = color(feelingColors[selectedFeeling.value]);
-
-    //mix white with the emotion color
-    //weaker feeling create lighter colors, stronger feeling create brighter colors
-    let intensityColor = lerpColor(
-        color('#ffffff'),
-        baseColor,
-        map(intensity, 0, 10, 0.3, 1)
-    );
 
     //create new flower object to the flower array
     // the new flower begins at growth 0 and moves through three animation stages:
@@ -99,12 +84,7 @@ plantFeeling.addEventListener("submit", function (event) {
         x: random(50, width - 50),
         y: random(50, height - 50),
         growth: 0,
-        color: intensityColor,
-        speed: speed,
         size: size,
-
-        //random choose 6-12 petals for this flowers
-        petalCount: int(random(6, 13)),
         stage: "growing",
 
         //control the pulse animation
@@ -157,6 +137,7 @@ plantFeeling.addEventListener("submit", function (event) {
 //console.log(feelingStrength.value);
 
 function preload() {
+
     grassImg = loadImage("/static/image/grass.png");
 
     flowerImages = {
@@ -167,8 +148,6 @@ function preload() {
         Angry: loadImage("/static/image/angry.png"),
         Hopeful: loadImage("/static/image/hopeful.png"),
     }
-
-    //
 
 }
 
@@ -231,14 +210,6 @@ function setup() {
     //start observing the garden
     observer.observe(garden);
 
-    //console.log("Canvas size:", garden.clientWidth, garden.clientHeight);
-
-    // //create initial leaves
-    // createInitialLeaves();
-
-    // //create initial flowers
-    // createInitialFlowers();
-
     //load emotion json from Flask
     loadEmotion();
 
@@ -254,8 +225,7 @@ function draw() {
 
     drawGrass();
 
-    //draw the leaves , and draw the flowers on top
-    drawLeaves();
+    //draw the flowers on top
     drawFlowers();
 
 }
@@ -274,45 +244,16 @@ function drawGrass() {
         }
     }
 }
-/**
- * draw leaves
- * visual reference: 'moving-grass' by maileenb
- *  https://editor.p5js.org/maileenb/sketches/Dlyu4Sp6v 
- * I used this as a reference for the idea of gentle plant movement.
- */
-function drawLeaves() {
-
-    //go through each leaf object and draw it
-    for (let leaf of leaves) {
-
-        push();
-
-        // noise()produces a smooth changing value instead of sudden jumps
-        //map the result to a small movement between -8 and 8
-        let sway = map(noise(leaf.off), 0, 1, -8, 8);
-
-        //move through noise slowly, so the leaf seems to shake
-        leaf.off += 0.01;
-
-        //add sway to the x position and to the leaf's angle
-        translate(leaf.x * width + sway, leaf.y * height);
-        rotate(leaf.angle + sway);
-
-        noStroke();
-        fill('#a9c9a3');
-        ellipse(0, 0, 10 * leaf.size, 20 * leaf.size);
-
-        pop();
-    }
-
-}
 
 /** 
  * flower animation
  * 
- * each now emotion flower goes through three stage. 
- * flower slowly increase in size, and glows bigger and then returns normal
- * and rotates continously
+ * each new emotion flower goes through three stage. 
+ * growing -> plusing -> idle
+ * 
+ * flower grows, pulses, and then continues 
+ * bending naturally in the wind.
+ * 
  */
 function drawFlowers() {
 
@@ -346,7 +287,7 @@ function drawFlowers() {
             //start spinning when the flower returns to normal size
             if (f.pulse <= 1) {
                 f.pulse = 1;
-                f.stage = "spinning";
+                f.stage = "idle";
             }
         }
 
@@ -377,7 +318,7 @@ function drawFlowers() {
         //draw the flower with its own growth
         let flowerImg = flowerImages[f.feeling];
 
-        drawBendingFlower(flowerImg, f.x, f.y, flowerSize);
+        drawBendingFlower(flowerImg, f.x, f.y, flowerSize, f.intensity, f.feeling);
 
         //adding circle for new flower to help user see there flower
         if (f.stage === "growing" || f.stage === "pulsing") {
@@ -392,11 +333,15 @@ function drawFlowers() {
     }
 }
 
-function drawBendingFlower(img, x, y, flowerSize) {
+function drawBendingFlower(img, x, y, flowerSize, intensity, feeling) {
     push();
 
+    let speed = feelingSpeed[feeling];
+
+    let windStrength = map(intensity, 0, 10, 2, 12);
+
     //calculate the wind using sine
-    let wind = sin(frameCount * 1 + x) * 8;
+    let wind = sin(frameCount * speed + x) * windStrength;
 
     //move the origin to the bottom-left of the flower image
     translate(x - flowerSize / 2, y + flowerSize / 2);
@@ -424,29 +369,6 @@ function drawBendingFlower(img, x, y, flowerSize) {
     pop();
 }
 
-
-// //create 80 leaves across the whole garden
-// function createInitialLeaves() {
-
-//     //using grid spread the leaves across the cnanvas
-//     let leafCols = 8;
-//     let leafRows = 10;
-
-//     for (let i = 0; i < 80; i++) {
-
-//         //%gives the column number; floor() gives the row number
-//         let col = i % leafCols;
-//         let row = floor(i / leafCols);
-
-//         leaves.push({
-//             x: (col + random(0.25, 0.75)) / leafCols,
-//             y: (row + random(0.25, 0.75)) / leafRows,
-//             size: random(0.7, 1),
-//             angle: random(0, 360),
-//             off: random(0, 100)
-//         })
-//     }
-// }
 
 // //create 100 flowers across the whole garden
 // function createInitialFlowers() {
@@ -489,48 +411,48 @@ function drawBendingFlower(img, x, y, flowerSize) {
 //     }
 // }
 
-/**
- * Flower
- * Draw a flower that grows from small to big.
- * visual reference:"flower" by son 
- * https://editor.p5js.org/son/sketches/SkJJxG2Cm
- * I used this a reference for making flowers from simple shapes.
- * My version change size, color,petal count and rotation with each feeling.
- */
-function flower(x, y, growth, flowerColor, speed, petalCount, stage, isEmotionFlower) {
+// /**
+//  * Flower
+//  * Draw a flower that grows from small to big.
+//  * visual reference:"flower" by son 
+//  * https://editor.p5js.org/son/sketches/SkJJxG2Cm
+//  * I used this a reference for making flowers from simple shapes.
+//  * My version change size, color,petal count and rotation with each feeling.
+//  */
+// function flower(x, y, growth, flowerColor, speed, petalCount, stage, isEmotionFlower) {
 
-    //rotate the flower
-    push();
-    translate(x, y);
-    if (stage === "spinning") {
-        rotate(frameCount * speed);
+//     //rotate the flower
+//     push();
+//     translate(x, y);
+//     if (stage === "spinning") {
+//         rotate(frameCount * speed);
 
-    }
-    noStroke();
+//     }
+//     noStroke();
 
-    //Draw petals based on petalcount
-    fill(flowerColor);
-    for (let i = 0; i < petalCount; i++) {
-        ellipse(0, 20 * growth, 15 * growth, 30 * growth);
-        rotate(360 / petalCount);
-    }
-    pop();
+//     //Draw petals based on petalcount
+//     fill(flowerColor);
+//     for (let i = 0; i < petalCount; i++) {
+//         ellipse(0, 20 * growth, 15 * growth, 30 * growth);
+//         rotate(360 / petalCount);
+//     }
+//     pop();
 
-    push();
-    //Draw the flower center
-    translate(x, y);
-    noStroke();
+//     push();
+//     //Draw the flower center
+//     translate(x, y);
+//     noStroke();
 
-    //if followe have data use orange else use yellow
-    if (isEmotionFlower) {
-        fill("#f1c690");
-    } else {
-        fill('#f0eea2');
-    }
+//     //if followe have data use orange else use yellow
+//     if (isEmotionFlower) {
+//         fill("#f1c690");
+//     } else {
+//         fill('#f0eea2');
+//     }
 
-    circle(0, 0, 20 * growth);
-    pop();
-}
+//     circle(0, 0, 20 * growth);
+//     pop();
+// }
 
 //get saved emotions from Flask
 function loadEmotion() {
@@ -545,33 +467,15 @@ function loadEmotion() {
                 //get intensity
                 let intensity = Number(emotion.intensity);
 
-                //map the intensity(0-10) to the flower's rotation speed
-                let speed = map(intensity, 0, 10, 0.45, 8);
-
                 //map the intensity(0-10) to the flower's size
                 let size = map(intensity, 0, 10, 0.7, 1.4);
-
-                //get the flower color based on feeling and intensity
-                let baseColor = color(feelingColors[emotion.feeling]);
-
-                let intensityColor = lerpColor(
-                    color('#ffffff'),
-                    baseColor,
-                    map(intensity, 0, 10, 0.3, 1)
-                );
 
                 flowers.push({
                     //repick a random position, leaving some space around the canvas edge
                     x: random(50, width - 50),
                     y: random(50, height - 50),
                     growth: 1,
-                    color: intensityColor,
-                    speed: speed,
                     size: size,
-
-                    //random choose 6-12 petals for this flowers
-                    petalCount: int(random(6, 13)),
-                    stage: "spinning",
 
                     //recontrol the pulse animation
                     pulse: 1,
