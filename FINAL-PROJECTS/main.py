@@ -58,8 +58,16 @@ def getEmotions():
 
 @app.route('/getMongoEmotions')
 def getMongoEmotions():
-    emotions = list(emotionCollection.find({},{"_id":0}))
-    return {"emtions":emotions}
+
+    feeling = request.args.get("feeling")
+    #create a MongoBD query
+    query ={}
+
+    if feeling:
+        query = {"feeling":feeling}
+
+    emotions = list(emotionCollection.find(query,{"_id":0}))
+    return {"emotions":emotions}
 
 #receive emotion data from JS using a post request.
 #save the new emotion to the json file so it can be loaded later.

@@ -474,10 +474,10 @@ function drawBendingFlower(img, x, y, flowerSize, intensity, feeling) {
 
 //get saved emotions from Flask
 function loadEmotion() {
-    fetch('/getEmotions')
+    fetch('/getMongoEmotions')
         .then(response => response.json())
         .then(data => {
-            // console.log(data.emotions);
+            // console.log(data);
 
             //create a flower for each saved emotion
             for (let emotion of data.emotions) {
