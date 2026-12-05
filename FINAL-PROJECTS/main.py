@@ -70,13 +70,18 @@ def saveEmotion():
     intensity = int(request.form["intensity"])
     note = request.form.get("note","")
     timestamp = request.form.get("timestamp","")
+    name = request.form.get("name","").strip()
 
+    if not name:
+        return {"saved": False,"error":"Name is required"},400
+    
     #create a new emotion record
     newEmotion = {
+        "name":name,
         "feeling":feeling,
         "intensity":intensity,
         "note":note,
-        "timestamp":timestamp
+        "timestamp":timestamp   
     }
 
     #read the existing emtions from JSON

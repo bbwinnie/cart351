@@ -34,6 +34,14 @@ const feelingPanel = document.getElementById("feelingPanel");
 const plantFeeling = document.getElementById("plantFeeling");
 const toggleRecords = document.getElementById("toggleRecords");
 const recordsPanel = document.getElementById("recordsPanel");
+const currentVisitor = document.getElementById("currentVisitor");
+const changeVisitor = document.getElementById("changeVisitor");
+
+currentVisitor.textContent = localStorage.getItem("visitorName");
+
+changeVisitor.addEventListener("click", function () {
+    localStorage.removeItem("visitorName");
+})
 
 //update the number when the user moves the slider
 feelingStrength.addEventListener("input", function () {
@@ -56,6 +64,15 @@ plantFeeling.addEventListener("submit", function (event) {
     //stop the page from refreshing
     event.preventDefault();
 
+    //get the name saved on the home page
+    let userName = localStorage.getItem("visitorName");
+
+    if (!userName || !userName.trim()) {
+
+        alert("please enter your name on the home page first");
+        window.location.href = "/";
+        return
+    }
     //get the current data and time 
     let currentTime = new Date();
     let timestamp = currentTime.toISOString();
@@ -109,6 +126,7 @@ plantFeeling.addEventListener("submit", function (event) {
     formData.append("intensity", feelingStrength.value);
     formData.append("note", plantFeeling.querySelector("textarea").value);
     formData.append("timestamp", timestamp);
+    formData.append("name", userName.trim());
 
     //use fetch with POST to save emotion through the flask route
     fetch("/saveEmotion", {
