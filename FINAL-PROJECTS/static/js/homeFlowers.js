@@ -12,6 +12,24 @@
  */
 "use strict";
 
+const visitorName = document.getElementById("visitorName");
+const enterGarden = document.getElementById("enterGarden");
+
+//load the previously saved name
+visitorName.value = localStorage.getItem("visitorName");
+
+//save the name when entering the garden
+enterGarden.addEventListener("click", function (event) {
+    let name = visitorName.value.trim();
+
+    if (name === "") {
+        event.preventDefault();
+        alert("plase enter your name!");
+        return;
+    }
+
+    localStorage.setItem("visitorName", name);
+})
 
 //store the flowers and their information
 let flowers = [];

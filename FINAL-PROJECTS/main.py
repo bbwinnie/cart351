@@ -39,6 +39,12 @@ def garden():
     #send emotions to the garden page
     return render_template("garden.html",emotions = emotions)
 
+@app.route('/mygarden')
+def mygarden():
+
+    #send emotions to the garden page
+    return render_template("mygarden.html")
+
 #Get saved emotions from JSON
 @app.route('/getEmotions')
 def getEmotions():

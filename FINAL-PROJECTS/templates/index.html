@@ -18,7 +18,16 @@
             to explain.<br> Leave your worries, frustration, or happy moments here, and let the garden turn them into
             beautiful flowers. Every feeling deserves a place to grow.<br>Sometimes, sharing what is on your mind is the
             first step toward feeling better.</p>
-        <a href="{{url_for('garden')}}">Plant Your Feelings</a>
+
+        <div class="nameEntry">
+            <label for="visitorName">What should we call you?</label>
+
+            <input type="text" id="visitorName" placeholder="Enter your name" maxlength="30">
+        </div>
+
+        <a href="{{url_for('garden')}}" id="enterGarden">Plant Your Feelings</a>
+
+
     </div>
 
     {# p5.js adds the animated decorative flower canvas here#}
