@@ -14,6 +14,9 @@
 let flowers = [];
 let flowerImages = [];
 
+let selectedFlower = null;
+let matchingFlowers = [];
+
 let grassImg;
 
 //set a flower wind speed for each feeling
@@ -248,6 +251,7 @@ function draw() {
     //draw the flowers on top
     drawFlowers();
 
+
 }
 
 /**
@@ -359,12 +363,23 @@ function drawFlowers() {
          * 
          */
 
+        if (f === selectedFlower) {
+            displaySize = displaySize * (1 + 0.04 * sin(frameCount * 2));
+        }
+
         let flowerSize = 64 * displaySize;
 
         //draw the flower with its own growth
         let flowerImg = flowerImages[f.feeling];
 
+        if (selectedFlower !== null && f !== selectedFlower && !matchingFlowers.includes(f)) {
+
+            tint(255, 130);
+        }
+
         drawBendingFlower(flowerImg, f.x, f.y, flowerSize, f.intensity, f.feeling);
+
+        noTint();
 
         //adding circle for new flower to help user see there flower
         if (f.stage === "growing" || f.stage === "pulsing") {
@@ -513,6 +528,7 @@ function loadEmotion(feeling = "All") {
         .then(data => {
 
             flowers = [];
+            selectedFlower = null;
             // console.log(data);
 
             //create a flower for each saved emotion
@@ -548,6 +564,50 @@ function loadEmotion(feeling = "All") {
             // console.log("Total flowers", flowers.length);
         })
 }
+
+/**
+ * select a flower when the user clicks on it
+ */
+function mousePressed() {
+
+    if (mouseX < 0 || mouseX > width || mouseY < 0 || mouseY > height) {
+        return;
+    }
+
+    //clear the previous selection
+    selectedFlower = null;
+    matchingFlowers = [];
+
+    for (let i = flowers.length - 1; i >= 0; i--) {
+
+        let f = flowers[i];
+
+        let distance = dist(mouseX, mouseY, f.x, f.y);
+
+        if (distance < 35 * f.size) {
+            selectedFlower = f;
+
+            for (let other of flowers) {
+                if (other !== selectedFlower && other.feeling === selectedFlower.feeling) {
+                    matchingFlowers.push(other);
+                }
+            }
+
+            matchingFlowers.sort(function (a, b) {
+                let distanceA = dist(selectedFlower.x, selectedFlower.y, a.x, a.y);
+                let distanceB = dist(selectedFlower.x, selectedFlower.y, b.x, b.y);
+
+                return distanceA - distanceB
+            })
+
+            matchingFlowers = matchingFlowers.slice(0, 5);
+
+            break;
+        }
+    }
+
+}
+
 
 //show emotion information when the mouse is over a flower
 function mouseMoved() {
