@@ -13,30 +13,39 @@
     <p>Plant a feeling and watch it bloom.</p>
 
     <div class="emotionLegend">
-        <div class="legendItem">
-            <span class="colorDot happy"></span>
-            <span>Happy</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot sad"></span>
-            <span>Sad</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot anxious"></span>
-            <span>Anxious</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot calm"></span>
-            <span>Calm</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot angry"></span>
-            <span>Angry</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot hopeful"></span>
-            <span>Hopeful</span>
-        </div>
+        <button type="button" class="legendItem filterButton active" data-feeling="All">
+            All Feelings
+        </button>
+
+        <button type="button" class="legendItem filterButton" data-feeling="Happy">
+            <img src="{{url_for('static',filename='image/happy.png')}}" class="filterFlower" alt="">
+            Happy
+        </button>
+
+        <button type="button" class="legendItem filterButton" data-feeling="Sad">
+            <img src="{{url_for('static',filename='image/sad.png')}}" class="filterFlower" alt="">
+            Sad
+        </button>
+
+        <button type="button" class="legendItem filterButton" data-feeling="Anxious">
+            <img src="{{url_for('static',filename='image/anxious.png')}}" class="filterFlower" alt="">
+            Anxious
+        </button>
+
+        <button type="button" class="legendItem filterButton" data-feeling="Calm">
+            <img src="{{url_for('static',filename='image/calm.png')}}" class="filterFlower" alt="">
+            Calm
+        </button>
+
+        <button type="button" class="legendItem filterButton" data-feeling="Angry">
+            <img src="{{url_for('static',filename='image/angry.png')}}" class="filterFlower" alt="">
+            Angry
+        </button>
+
+        <button type="button" class="legendItem filterButton" data-feeling="Hopeful">
+            <img src="{{url_for('static',filename='image/hopeful.png')}}" class="filterFlower" alt="">
+            Hopeful
+        </button>
     </div>
 
     <div class="visitorBar">

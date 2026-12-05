@@ -530,45 +530,41 @@ main:has(.plantCollect) {
     margin-top: 12px;
 }
 
-.gardenIntro .legendItem {
+.filterButton {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     font-size: 13px;
-    color: #8A9185;
+    color: #586D55;
+    background-color: #fffcf7;
+    border: 1px solid #d8d5ce;
+    border-radius: 20px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-.gardenIntro .colorDot {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+.filterButton:hover {
+    background-color: #e0edda;
+}
+
+.filterButton.active {
+    background-color: #cfe5cc;
+    border-color: #819f6e;
+    color: #256852;
+}
+
+.filterFlower {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    image-rendering: pixelated;
     flex-shrink: 0;
 }
 
-.gardenIntro .colorDot.happy {
-    background-color: #f5c0f0;
-}
 
-.gardenIntro .colorDot.sad {
-    background-color: #818cee;
-}
 
-.gardenIntro .colorDot.anxious {
-    background-color: #BFA2E8;
-}
-
-.gardenIntro .colorDot.calm {
-    background-color: #A9D8CF;
-}
-
-.gardenIntro .colorDot.angry {
-    background-color: #E79D98;
-}
-
-.gardenIntro .colorDot.hopeful {
-    background-color: #a9e5b1;
-}
 
 /*** flower infromation toopltip***/
 #flowerTooltip {

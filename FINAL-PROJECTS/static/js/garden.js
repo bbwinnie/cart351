@@ -231,6 +231,8 @@ function setup() {
     //load emotion json from Flask
     loadEmotion();
 
+    setupFeelingFilters();
+
 }
 
 /**
@@ -248,6 +250,32 @@ function draw() {
 
 }
 
+/**
+ * set up click event for the feeling filter button
+ */
+function setupFeelingFilters() {
+
+    //get all feeling filter button
+    let filterButtons = document.querySelectorAll(".filterButton");
+
+    for (let button of filterButtons) {
+        button.addEventListener("click", function () {
+            //get the selected feeling
+            let feeling = button.dataset.feeling;
+
+            //romove the previous active button
+            for (let b of filterButtons) {
+                b.classList.remove("active");
+            }
+
+            //highlight the selected button
+            button.classList.add("active");
+
+            //load mmatching flowers
+            loadEmotion(feeling);
+        })
+    }
+}
 
 /**
  * draw grass
@@ -473,10 +501,18 @@ function drawBendingFlower(img, x, y, flowerSize, intensity, feeling) {
 // }
 
 //get saved emotions from Flask
-function loadEmotion() {
-    fetch('/getMongoEmotions')
+function loadEmotion(feeling = "All") {
+
+    let url = "/getMongoEmotions";
+
+    if (feeling != "All") {
+        url = url + "?feeling=" + feeling;
+    }
+    fetch(url)
         .then(response => response.json())
         .then(data => {
+
+            flowers = [];
             // console.log(data);
 
             //create a flower for each saved emotion
@@ -565,3 +601,4 @@ function mouseMoved() {
     }
 
 }
+

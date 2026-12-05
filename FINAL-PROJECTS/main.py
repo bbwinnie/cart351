@@ -108,6 +108,12 @@ def getMongoEmotions():
         query = {"feeling":feeling}
 
     emotions = list(emotionCollection.find(query,{"_id":0}))
+    #randomly shuffle the emotion records
+    random.shuffle(emotions)
+
+    #select up to 200 records
+    emotions = emotions[:200]
+    
     return {"emotions":emotions}
 
 
