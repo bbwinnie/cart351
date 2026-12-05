@@ -2,10 +2,27 @@
 # It displays the home and garden pages, loads saved emotions 
 # and saves new emotion records submitted by users.
 from flask import Flask,render_template,url_for,request
+from dotenv import load_dotenv
+from flask_pymongo import PyMongo
 import json
+import os
 
+load_dotenv()  # Load variables from .env and .flaskenv
+db_user = os.getenv('MONGODB_USERNAME')
+db_pass = os.getenv('MONGODB_PASSWORD')
+db_name = os.getenv('DATABASE_NAME')
+print(db_user)
 
+uri = os.getenv("MONGODB_URI")
+uri = uri+f"/{db_name}?retryWrites=true&w=majority"
 app = Flask(__name__)
+
+app.config["MONGO_URI"] = uri
+
+mongo = PyMongo(app)
+emotionCollection = mongo.db["emotionGardenFinal"]
+print (mongo.db)
+print("Pinged your deployment. You successfully connected to MongoDB!")
 
 @app.route('/')
 def index():
@@ -32,6 +49,11 @@ def getEmotions():
    jsonFile.close()
 
    return{"emotions":emotions}
+
+@app.route('/getMongoEmotions')
+def getMongoEmotions():
+    emotions = list(emotionCollection.find({},{"_id":0}))
+    return {"emtions":emotions}
 
 #receive emotion data from JS using a post request.
 #save the new emotion to the json file so it can be loaded later.
@@ -63,9 +85,8 @@ def saveEmotion():
     jsonFile = open("files/emotion.json","w")
     json.dump(emotions,jsonFile,indent=4)
     jsonFile.close()
-
+    emotionCollection.insert_one(newEmotion)
     return {"saved":True}
-
-#read 
+    
 
 app.run(debug=True)
