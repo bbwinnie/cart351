@@ -177,7 +177,7 @@ body:has(.plantCollect) {
     overflow: hidden;
 }
 
-main:has(.plantColect) {
+main:has(.plantCollect) {
     flex: 1;
     min-height: 0;
     justify-content: flex-start;
@@ -344,6 +344,14 @@ main:has(.plantColect) {
     overflow: hidden;
     border-radius: 10px;
     border: 3px solid #819F7E;
+}
+
+#weatherLayer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
 }
 
 main:has(.plantCollect) {
@@ -619,4 +627,25 @@ main:has(.plantCollect) {
 
 #changeVisirot:hover {
     background-color: #668763;
+}
+
+/*** rain effect ***/
+.rain {
+    position: absolute;
+    width: 3px;
+    background-color: #d8edff;
+    opacity: 0.95;
+    animation-name: rainFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes rainFall {
+    from {
+        transform: translateY(-100vh);
+    }
+
+    to {
+        transform: translateY(100vh);
+    }
 }

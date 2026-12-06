@@ -113,9 +113,34 @@ def getMongoEmotions():
 
     #select up to 200 records
     emotions = emotions[:200]
-    
+
     return {"emotions":emotions}
 
+#calculate the average intensity of all records for a selected feeling
+@app.route('/getWeatherIntensity')
+def getWeatherIntensity():
+
+    #get the selected feeling from the URL
+    feeling = request.args.get("feeling")
+
+    #find all records with the selected feeling
+    emotions = emotionCollection.find({"feeling":feeling})
+
+    total = 0
+    count = 0
+
+    #add up the intensity of each emotion
+    for emotion in emotions:
+        total += emotion["intensity"]
+        count += 1
+
+    #calculate the average intensity
+    if count>0:
+        average = total/count
+    else:
+        average =0 
+
+    return{"averageIntensity": average}
 
 @app.route('/getMyEmotions')
 def getMyEmotions():

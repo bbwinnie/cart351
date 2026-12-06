@@ -17,6 +17,11 @@ let flowerImages = [];
 let selectedFlower = null;
 let matchingFlowers = [];
 
+let currentWeather = null;
+
+//store the average intensity of the current weather
+let averageWeatherIntensity = 0;
+
 let grassImg;
 
 //set a flower wind speed for each feeling
@@ -29,6 +34,15 @@ const feelingSpeed = {
     Hopeful: 0.8
 }
 
+const feelingWeather = {
+    Happy: "sunny",
+    Sad: "rainy",
+    Anxious: "windy",
+    Calm: "snowy",
+    Angry: "stormy",
+    Hopeful: "sunrise"
+};
+
 //get the slider, the number display from HTML , form toggle button, feelingform , record button, panel form and records panel
 const feelingStrength = document.getElementById("feelingStrength");
 const strengthValue = document.getElementById("strengthValue");
@@ -39,6 +53,7 @@ const toggleRecords = document.getElementById("toggleRecords");
 const recordsPanel = document.getElementById("recordsPanel");
 const currentVisitor = document.getElementById("currentVisitor");
 const changeVisitor = document.getElementById("changeVisitor");
+const weatherLayer = document.getElementById("weatherLayer");
 
 currentVisitor.textContent = localStorage.getItem("visitorName");
 
@@ -231,7 +246,14 @@ function setup() {
     //start observing the garden
     observer.observe(garden);
 
-    //load emotion json from Flask
+    //randomly choose the wearther when the garden loads
+    let randomFeeling = random(Object.keys(feelingWeather));
+
+    currentWeather = feelingWeather[randomFeeling];
+
+    loadWeatherIntensity(randomFeeling);
+
+    //load emotions from MongoBD
     loadEmotion();
 
     setupFeelingFilters();
@@ -251,7 +273,6 @@ function draw() {
     //draw the flowers on top
     drawFlowers();
 
-
 }
 
 /**
@@ -267,6 +288,18 @@ function setupFeelingFilters() {
             //get the selected feeling
             let feeling = button.dataset.feeling;
 
+            //choose the weather based on the selected feeling
+            let weatherFeeling = feeling;
+
+            if (feeling === "All") {
+                weatherFeeling = random(Object.keys(feelingWeather));
+            }
+
+            currentWeather = feelingWeather[weatherFeeling];
+
+            //get the average intensity from mongoDB
+            loadWeatherIntensity(weatherFeeling);
+
             //romove the previous active button
             for (let b of filterButtons) {
                 b.classList.remove("active");
@@ -278,6 +311,85 @@ function setupFeelingFilters() {
             //load mmatching flowers
             loadEmotion(feeling);
         })
+    }
+}
+
+/**
+ * get the average intensity of a feeling from mongoDB.
+ */
+function loadWeatherIntensity(feeling) {
+    let url = "/getWeatherIntensity?feeling=" + feeling;
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+
+            console.log(data);
+
+            averageWeatherIntensity = data.averageIntensity;
+
+            console.log("Weather:", currentWeather);
+            console.log("Average Intensity:", averageWeatherIntensity);
+
+            updateWeather();
+        });
+}
+
+/**
+ * update the weather based on the selected feeling
+ */
+function updateWeather() {
+    //romove the previous weather effect
+    weatherLayer.innerHTML = "";
+
+    //reset the background color
+    weatherLayer.style.background = "transparent";
+
+    //display the selected weather
+    if (currentWeather === "rainy") {
+        displayRain();
+    }
+}
+
+/**
+ * rain effect
+ * adapted from my exercise III rain visualization
+ */
+
+function displayRain() {
+
+    let rainCount = Math.round(map(averageWeatherIntensity, 0, 10, 20, 200));
+    weatherLayer.style.backgroundColor = "rgba(45,65,90,0.2)";
+
+    //loop through all the query results
+    for (let i = 0; i < rainCount; i++) {
+
+        //create a raindrop
+        let rain = document.createElement("div");
+        rain.classList.add("rain");
+
+        //random location
+        let xPos = Math.random() * 100;
+        let yPos = Math.random() * 100;
+
+        rain.style.left = xPos + "%";
+        rain.style.top = yPos + "%";
+
+        //set the rain height
+        let rainHeight = map(averageWeatherIntensity, 0, 10, 10, 35);
+        rain.style.height = rainHeight + "px";
+
+        //set the falling speed
+        let duration = map(averageWeatherIntensity, 0, 10, 3, 1);
+
+        //create a rondom animation delay
+        let delay = Math.random() * 5;
+
+        rain.style.animationDuration = duration + "s";
+        rain.style.animationDelay = -delay + "s";
+
+        //add the rain to the weather layer
+        weatherLayer.appendChild(rain);
     }
 }
 
