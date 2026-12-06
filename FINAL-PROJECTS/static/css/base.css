@@ -649,3 +649,29 @@ main:has(.plantCollect) {
         transform: translateY(100vh);
     }
 }
+
+/*** sunny effect***/
+.sunlight {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: #fff4b5;
+    box-shadow: 0 0 8px #ffe599;
+    animation-name: sunlightTwinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+@keyframes sunlightTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}

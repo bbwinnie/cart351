@@ -348,6 +348,8 @@ function updateWeather() {
     //display the selected weather
     if (currentWeather === "rainy") {
         displayRain();
+    } else if (currentWeather === "sunny") {
+        displaySunny();
     }
 }
 
@@ -392,6 +394,51 @@ function displayRain() {
         weatherLayer.appendChild(rain);
     }
 }
+
+/**
+ * sunny effect
+ * adapted from my exercise III rain visualization
+ */
+function displaySunny() {
+
+    //set the warm sunlight
+    let brightness = map(averageWeatherIntensity, 0, 10, 0.3, 0.8);
+
+    weatherLayer.style.background = "radial-gradient(circle at top right, rgba(255,242,160," + brightness + "),transparent 85%)";
+
+    //set the number of sunlight particles
+    let sunnyCount = Math.round(
+        map(averageWeatherIntensity, 0, 10, 10, 60)
+    );
+
+    //loop through all the query results
+    for (let i = 0; i < sunnyCount; i++) {
+
+        //create a sunlight particle
+        let sunlight = document.createElement("div");
+        sunlight.classList.add("sunlight");
+
+        //random location
+        let xPos = Math.random() * 100;
+        let yPos = Math.random() * 100;
+
+        sunlight.style.left = xPos + "%";
+        sunlight.style.top = yPos + "%";
+
+        //set the falling speed
+        let duration = Math.random() * 3 + 2;
+
+        //create a rondom animation delay
+        let delay = Math.random() * 4;
+
+        sunlight.style.animationDuration = duration + "s";
+        sunlight.style.animationDelay = -delay + "s";
+
+        //add the rain to the weather layer
+        weatherLayer.appendChild(sunlight);
+    }
+}
+
 
 /**
  * draw grass
