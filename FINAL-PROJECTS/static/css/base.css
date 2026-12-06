@@ -675,3 +675,30 @@ main:has(.plantCollect) {
         transform: scale(1.5);
     }
 }
+
+/***Windy effect***/
+
+.wind {
+    position: absolute;
+    height: 4px;
+
+    background: linear-gradient(to right,
+            transparent,
+            #ffffff);
+
+    opacity: 0.8;
+
+    animation-name: windBlow;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes windBlow {
+    from {
+        transform: translateX(-100vw);
+    }
+
+    50% {
+        transform: translateX(100vw);
+    }
+}

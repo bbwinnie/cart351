@@ -350,6 +350,8 @@ function updateWeather() {
         displayRain();
     } else if (currentWeather === "sunny") {
         displaySunny();
+    } else if (currentWeather === "windy") {
+        displayWindy();
     }
 }
 
@@ -439,6 +441,50 @@ function displaySunny() {
     }
 }
 
+/**
+ * Anxious effect
+ * adapted from my exercise III rain visualization
+ */
+function displayWindy() {
+
+    //set a cool background
+    weatherLayer.style.backgroundColor = "rgba(100,120,150,0.15)";
+
+    //set the number of wind particles
+    let windCount = Math.round(map(averageWeatherIntensity, 0, 10, 10, 80));
+
+    //loop through all the query results
+    for (let i = 0; i < windCount; i++) {
+
+        //create a wind particle
+        let wind = document.createElement("div");
+        wind.classList.add("wind");
+
+        //random location
+        let xPos = Math.random() * 100;
+        let yPos = Math.random() * 100;
+
+        wind.style.left = xPos + "%";
+        wind.style.top = yPos + "%";
+
+        //set the length of the wind
+        let windLength = map(averageWeatherIntensity, 0, 10, 20, 80);
+
+        wind.style.width = windLength + "px";
+
+        //set the wind speed
+        let duration = map(averageWeatherIntensity, 0, 10, 5, 1);
+
+        //create a rondom animation delay
+        let delay = Math.random() * 5;
+
+        wind.style.animationDuration = duration + "s";
+        wind.style.animationDelay = -delay + "s";
+
+        //add the rain to the weather layer
+        weatherLayer.appendChild(wind);
+    }
+}
 
 /**
  * draw grass
@@ -508,7 +554,7 @@ function drawFlowers() {
             displaySize = displaySize * f.pulse;
         }
 
-        /**
+        /**s
          * Pixel flower bend animation
          * 
          * I divided the flower image into horizontal slices
@@ -559,6 +605,11 @@ function drawBendingFlower(img, x, y, flowerSize, intensity, feeling) {
     let speed = feelingSpeed[feeling];
 
     let windStrength = map(intensity, 0, 10, 2, 12);
+
+    //increase flower movement during windy weather
+    if (currentWeather === "windy") {
+        windStrength = windStrength + averageWeatherIntensity * 2;
+    }
 
     //calculate the wind using sine
     let wind = sin(frameCount * speed + x) * windStrength;
