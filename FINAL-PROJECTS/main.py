@@ -123,8 +123,11 @@ def getWeatherIntensity():
     #get the selected feeling from the URL
     feeling = request.args.get("feeling")
 
+    if feeling == "All":
+        emotions = emotionCollection.find({})
+    else:
     #find all records with the selected feeling
-    emotions = emotionCollection.find({"feeling":feeling})
+        emotions = emotionCollection.find({"feeling":feeling})
 
     total = 0
     count = 0

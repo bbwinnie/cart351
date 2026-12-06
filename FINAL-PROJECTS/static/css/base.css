@@ -728,3 +728,51 @@ main:has(.plantCollect) {
         transform: translate(-12px, 100vh);
     }
 }
+
+/*** storm rain effect ***/
+.stormRain {
+
+    width: 2px;
+    background-color: #c5d5ee;
+    opacity: 0.8;
+    animation-name: stormRainFall;
+}
+
+@keyframes stormRainFall {
+    from {
+        transform: translate(-60vw, -100vh) rotate(-30deg);
+    }
+
+    to {
+        transform: translate(60vw, 100vh) rotate(-30deg);
+    }
+}
+
+.lightning {
+    position: absolute;
+    inset: 0;
+    background-color: #e4ddff;
+    opacity: 0;
+
+    animation-name: lightningFlash;
+    animation-duration: 8s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes lightningFlash {
+
+    0%,
+    20% {
+        opacity: 0;
+    }
+
+    22% {
+        opacity: 0.45;
+    }
+
+    30%,
+    100% {
+        opacity: 0;
+    }
+}

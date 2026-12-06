@@ -251,7 +251,7 @@ function setup() {
 
     currentWeather = feelingWeather[randomFeeling];
 
-    loadWeatherIntensity(randomFeeling);
+    loadWeatherIntensity("All");
 
     //load emotions from MongoBD
     loadEmotion();
@@ -354,6 +354,8 @@ function updateWeather() {
         displayWindy();
     } else if (currentWeather === "snowy") {
         displaySnowy();
+    } else if (currentWeather === "stormy") {
+        displayStormy();
     }
 }
 
@@ -362,7 +364,7 @@ function updateWeather() {
  * adapted from my exercise III rain visualization
  */
 
-function displayRain() {
+function displayRain(isStormy = false) {
 
     let rainCount = Math.round(map(averageWeatherIntensity, 0, 10, 20, 200));
     weatherLayer.style.backgroundColor = "rgba(45,65,90,0.2)";
@@ -373,6 +375,10 @@ function displayRain() {
         //create a raindrop
         let rain = document.createElement("div");
         rain.classList.add("rain");
+
+        if (isStormy) {
+            rain.classList.add("stormRain");
+        }
 
         //random location
         let xPos = Math.random() * 100;
@@ -533,6 +539,26 @@ function displaySnowy() {
     }
 }
 
+/**
+ * stormy effect
+ * using the same rain effect
+ */
+function displayStormy() {
+    //reuse the rain effect
+    displayRain(true);
+
+    //create the lightning layer
+    let lightning = document.createElement("div");
+    lightning.classList.add("lightning");
+
+    //set the lightning frequency
+    let duration = map(averageWeatherIntensity, 0, 10, 12, 6);
+
+    lightning.style.animationDirection = duration + "s";
+
+    weatherLayer.appendChild(lightning);
+}
+
 
 /**
  * draw grass
@@ -657,6 +683,8 @@ function drawBendingFlower(img, x, y, flowerSize, intensity, feeling) {
     //increase flower movement during windy weather
     if (currentWeather === "windy") {
         windStrength = windStrength + averageWeatherIntensity * 2;
+    } else if (currentWeather === "stormy") {
+        windStrength = windStrength + averageWeatherIntensity * 3;
     }
 
     //calculate the wind using sine
