@@ -356,6 +356,8 @@ function updateWeather() {
         displaySnowy();
     } else if (currentWeather === "stormy") {
         displayStormy();
+    } else if (currentWeather === "sunrise") {
+        displaySunrise();
     }
 }
 
@@ -557,6 +559,52 @@ function displayStormy() {
     lightning.style.animationDirection = duration + "s";
 
     weatherLayer.appendChild(lightning);
+}
+
+/**
+ * sunrise effect
+ * warm morning light based on average hopeful intensity
+ */
+function displaySunrise() {
+    //set the brightness of sunrise
+    let brightness = map(averageWeatherIntensity, 0, 10, 0.3, 0.8);
+
+    //set a calm cold background
+    weatherLayer.style.background = "linear-gradient(to top, rgba(255,232,171,"
+        + brightness + ") 0%, rgba(245,184,200,"
+        + brightness * 0.6 + ") 28%, rgba(232,196,222,"
+        + brightness * 0.2 + ") 55%, transparent 85%)";
+    //set the number of sunrise particles
+    let sunriseCount = Math.round(
+        map(averageWeatherIntensity, 0, 10, 10, 50)
+    );
+
+    //loop through all the query results
+    for (let i = 0; i < sunriseCount; i++) {
+
+        //create a snowflake
+        let sunrise = document.createElement("div");
+        sunrise.classList.add("sunrise");
+
+        //random location
+        let xPos = Math.random() * 100;
+        let yPos = Math.random() * 100;
+
+        sunrise.style.left = xPos + "%";
+        sunrise.style.top = yPos + "%";
+
+        //set slow falling speed
+        let duration = Math.random() * 4 + 5;
+
+        //create a rondom animation delay
+        let delay = Math.random() * 8;
+
+        sunrise.style.animationDuration = duration + "s";
+        sunrise.style.animationDelay = -delay + "s";
+
+        //add the rain to the weather layer
+        weatherLayer.appendChild(sunrise);
+    }
 }
 
 
