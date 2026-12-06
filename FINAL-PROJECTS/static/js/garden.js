@@ -352,6 +352,8 @@ function updateWeather() {
         displaySunny();
     } else if (currentWeather === "windy") {
         displayWindy();
+    } else if (currentWeather === "snowy") {
+        displaySnowy();
     }
 }
 
@@ -485,6 +487,52 @@ function displayWindy() {
         weatherLayer.appendChild(wind);
     }
 }
+
+/**
+ * snowy effect
+ * adapted from my exercise III rain visualization
+ */
+function displaySnowy() {
+
+    //set a calm cold background
+    weatherLayer.style.backgroundColor = "rgba(220,235,255,0.18)";
+
+    //set the number of snowflakes
+    let snowCount = Math.round(map(averageWeatherIntensity, 0, 10, 15, 100));
+
+    //loop through all the query results
+    for (let i = 0; i < snowCount; i++) {
+
+        //create a snowflake
+        let snowflake = document.createElement("div");
+        snowflake.classList.add("snowflake");
+
+        //random location
+        let xPos = Math.random() * 100;
+        let yPos = Math.random() * 100;
+
+        snowflake.style.left = xPos + "%";
+        snowflake.style.top = yPos + "%";
+
+        //set snowflake size
+        let snowSize = map(averageWeatherIntensity, 0, 10, 4, 8);
+        snowflake.style.width = snowSize + "px";
+        snowflake.style.height = snowSize + "px";
+
+        //set slow falling speed
+        let duration = map(averageWeatherIntensity, 0, 10, 6, 3.5);
+
+        //create a rondom animation delay
+        let delay = Math.random() * 6;
+
+        snowflake.style.animationDuration = duration + "s";
+        snowflake.style.animationDelay = -delay + "s";
+
+        //add the rain to the weather layer
+        weatherLayer.appendChild(snowflake);
+    }
+}
+
 
 /**
  * draw grass
