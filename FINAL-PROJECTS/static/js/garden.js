@@ -49,8 +49,6 @@ const strengthValue = document.getElementById("strengthValue");
 const toggleForm = document.getElementById("toggleForm");
 const feelingPanel = document.getElementById("feelingPanel");
 const plantFeeling = document.getElementById("plantFeeling");
-const toggleRecords = document.getElementById("toggleRecords");
-const recordsPanel = document.getElementById("recordsPanel");
 const currentVisitor = document.getElementById("currentVisitor");
 const changeVisitor = document.getElementById("changeVisitor");
 const weatherLayer = document.getElementById("weatherLayer");
@@ -71,10 +69,6 @@ toggleForm.addEventListener("click", function () {
     feelingPanel.classList.toggle("open");
 })
 
-//open and close the records panel
-toggleRecords.addEventListener("click", function () {
-    recordsPanel.classList.toggle("open");
-})
 
 //listen for the form submission
 plantFeeling.addEventListener("submit", function (event) {
@@ -764,91 +758,6 @@ function drawBendingFlower(img, x, y, flowerSize, intensity, feeling) {
     pop();
 }
 
-
-// //create 100 flowers across the whole garden
-// function createInitialFlowers() {
-
-//     let cols = 10;
-//     let rows = 10;
-
-//     //find the size of one grid cell in pixels
-//     let cellWidth = width / cols;
-//     let cellHeight = height / rows;
-
-//     for (let i = 0; i < 100; i++) {
-
-//         let col = i % cols;
-//         let row = floor(i / cols);
-
-//         //chose one random color
-//         let randomColor = random(Object.values(feelingColors));
-
-//         //chose random intensity
-//         let randomIntensity = random(0.45, 1);
-
-//         //create a lighter or darker version of the selected color
-//         let flowerColor = lerpColor(
-//             color("#ffffff"),
-//             color(randomColor),
-//             randomIntensity
-//         );
-
-//         flowers.push({
-//             x: (col + random(0.25, 0.75)) * cellWidth,
-//             y: (row + random(0.25, 0.75)) * cellHeight,
-//             size: random(0.7, 1.4),
-//             color: flowerColor,
-//             growth: 1,
-//             speed: randomIntensity,
-//             petalCount: int(random(6, 13)),
-//             stage: "spinning",
-//         });
-//     }
-// }
-
-// /**
-//  * Flower
-//  * Draw a flower that grows from small to big.
-//  * visual reference:"flower" by son 
-//  * https://editor.p5js.org/son/sketches/SkJJxG2Cm
-//  * I used this a reference for making flowers from simple shapes.
-//  * My version change size, color,petal count and rotation with each feeling.
-//  */
-// function flower(x, y, growth, flowerColor, speed, petalCount, stage, isEmotionFlower) {
-
-//     //rotate the flower
-//     push();
-//     translate(x, y);
-//     if (stage === "spinning") {
-//         rotate(frameCount * speed);
-
-//     }
-//     noStroke();
-
-//     //Draw petals based on petalcount
-//     fill(flowerColor);
-//     for (let i = 0; i < petalCount; i++) {
-//         ellipse(0, 20 * growth, 15 * growth, 30 * growth);
-//         rotate(360 / petalCount);
-//     }
-//     pop();
-
-//     push();
-//     //Draw the flower center
-//     translate(x, y);
-//     noStroke();
-
-//     //if followe have data use orange else use yellow
-//     if (isEmotionFlower) {
-//         fill("#f1c690");
-//     } else {
-//         fill('#f0eea2');
-//     }
-
-//     circle(0, 0, 20 * growth);
-//     pop();
-// }
-
 //get saved emotions from Flask
 function loadEmotion(feeling = "All") {
 
@@ -857,16 +766,64 @@ function loadEmotion(feeling = "All") {
     if (feeling != "All") {
         url = url + "?feeling=" + feeling;
     }
-    fetch(url)
-        .then(response => response.json())
-        .then(data => {
+
+    Promise.all([
+        fetch(url).then(response => response.json()),
+        fetch("/getEmotions").then(response => response.json())
+    ])
+
+        .then(function ([mongoData, jsonData]) {
+            console.log("MongoDB records:", mongoData.emotions.length);
+            console.log("JSON records:", jsonData.emotions.length);
+
+            let allEmotions = mongoData.emotions.concat(jsonData.emotions);
+
+            let uniqueEmotions = [];
+            let seen = new Set();
+
+            for (let emotion of allEmotions) {
+
+                //keep only the selected feeling
+                if (feeling !== "All" && emotion.feeling !== feeling) {
+                    continue;
+                }
+
+                //create a key to identify the record
+                let key = JSON.stringify([
+                    emotion.name || "",
+                    emotion.feeling,
+                    Number(emotion.intensity),
+                    emotion.note || "",
+                    emotion.timestamp || ""
+                ]);
+
+                //add the record only if it is new
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniqueEmotions.push(emotion);
+                }
+
+            }
+            console.log("Unique emotions:", uniqueEmotions.length);
+
+            //randomly select up to 200 unique emotions
+            let displayEmotions = shuffle(uniqueEmotions).slice(0, 200);
+
+
+            console.log("display emotions", displayEmotions.length);
+
+            return displayEmotions;
+
+
+        })
+        .then(displayEmotions => {
 
             flowers = [];
             selectedFlower = null;
             // console.log(data);
 
             //create a flower for each saved emotion
-            for (let emotion of data.emotions) {
+            for (let emotion of displayEmotions) {
 
                 //get intensity
                 let intensity = Number(emotion.intensity);
@@ -895,7 +852,6 @@ function loadEmotion(feeling = "All") {
                 });
             }
 
-            // console.log("Total flowers", flowers.length);
         })
 }
 
@@ -941,7 +897,6 @@ function mousePressed() {
     }
 
 }
-
 
 //show emotion information when the mouse is over a flower
 function mouseMoved() {

@@ -196,18 +196,65 @@ function loadMyEmotion() {
     }
 
     //request the visitor's emotions from Flask
-    fetch("/getMyEmotions?name=" + encodeURIComponent(userName.trim()))
-        .then(response => response.json())
-        .then(data => {
 
-            //store the emotion records
-            myEmotions = data.emotions;
+    Promise.all([
+        fetch("/getMyEmotions?name=" + encodeURIComponent(userName.trim()))
+            .then(response => response.json()),
+
+        fetch("/getEmotions")
+            .then(response => response.json())
+    ])
+        .then(function ([mongoData, jsonData]) {
+
+            //find this visitor's records in json
+            let jsonPersonalEmotions = [];
+
+            for (let emotion of jsonData.emotions) {
+
+                if (emotion.name === userName.trim()) {
+                    jsonPersonalEmotions.push(emotion);
+                }
+            }
+
+            //combine mongoDB and JSON records
+            let allEmotions = mongoData.emotions.concat(jsonPersonalEmotions);
+
+            //remove duplicate records
+            let uniqueEmotions = [];
+            let seen = new Set();
+
+            for (let emotion of allEmotions) {
+
+                //create a key to identify the record
+                let key = JSON.stringify([
+                    emotion.name || "",
+                    emotion.feeling,
+                    Number(emotion.intensity),
+                    emotion.note || "",
+                    emotion.timestamp || ""
+                ]);
+
+                //add the record only if it is new
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    uniqueEmotions.push(emotion);
+                }
+
+            }
+
+            myEmotions = uniqueEmotions;
 
             //update the personal timeline
             displayMyTimeLine();
 
-            console.log("My emotions:", myEmotions);
-        })
+            console.log("MongoDB emotions:", mongoData.emotions.length);
+            console.log("JSON emotions:", jsonData.emotions.length);
+            console.log("display emotions:", myEmotions.length);
+
+
+
+
+        });
 }
 
 
@@ -358,7 +405,13 @@ function displayMyTimeLine() {
         //create the date
         let date = document.createElement("div");
         date.className = "recordDate";
-        date.textContent = emotion.timestamp.slice(0, 16).replace("T", " · ");
+        let localDate = new Date(emotion.timestamp);
+        date.textContent =
+            localDate.toLocaleDateString("en-CA") + " · " +
+            localDate.toLocaleTimeString("en-GB", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
 
         //create the feeling and intensity
         let feeling = document.createElement("div");
