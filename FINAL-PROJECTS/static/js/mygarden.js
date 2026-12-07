@@ -18,6 +18,8 @@ const strengthValue = document.getElementById("strengthValue");
 const toggleForm = document.getElementById("toggleForm");
 const feelingPanel = document.getElementById("feelingPanel");
 const plantFeeling = document.getElementById("plantFeeling");
+const toggleRecords = document.getElementById("toggleRecords");
+const recordsPanel = document.getElementById("recordsPanel");
 
 function preload() {
 
@@ -201,6 +203,9 @@ function loadMyEmotion() {
             //store the emotion records
             myEmotions = data.emotions;
 
+            //update the personal timeline
+            displayMyTimeLine();
+
             console.log("My emotions:", myEmotions);
         })
 }
@@ -328,6 +333,71 @@ function turtle(sentence, generations) {
     }
 
     pop();
+}
+
+/**
+ * display the visitor's emotion timeline
+ */
+function displayMyTimeLine() {
+    let timeline = document.getElementById("personalTimeLine");
+
+    //clear the old records
+    timeline.innerHTML = "";
+
+    //sort records from newest to oldest
+    let sortedEmtions = myEmotions.slice().sort(function (a, b) {
+        return new Date(b.timestamp) - new Date(a.timestamp);
+    })
+
+    for (let emotion of sortedEmtions) {
+
+        //create one record card
+        let record = document.createElement("div");
+        record.className = "timelineRecord " + emotion.feeling.toLowerCase();
+
+        //create the date
+        let date = document.createElement("div");
+        date.className = "recordDate";
+        date.textContent = emotion.timestamp.slice(0, 16).replace("T", " · ");
+
+        //create the feeling and intensity
+        let feeling = document.createElement("div");
+        feeling.className = "recordFeeling";
+
+        let flowerIcon = document.createElement("img");
+        flowerIcon.src = "/static/image/" + emotion.feeling + ".png";
+        flowerIcon.className = "recordFlowerIcon";
+        flowerIcon.alt = emotion.feeling;
+
+        //create the feeling text
+        let feelingText = document.createElement("span");
+        feelingText.textContent = emotion.feeling + "  ·  " + emotion.intensity + "/10";
+
+        //create the intensity bar
+        let bar = document.createElement("div");
+        bar.className = "intensityBar";
+
+        let barFill = document.createElement("div");
+        barFill.className = "intensityFill";
+        barFill.style.width = (Number(emotion.intensity) * 10) + "%";
+
+        bar.appendChild(barFill);
+
+        //create the note
+        let note = document.createElement("p");
+        note.className = "recordNote";
+        note.textContent = emotion.note || "No note";
+
+        //add everything to the record card
+        record.appendChild(date);
+        record.appendChild(feeling);
+        record.appendChild(bar);
+        record.appendChild(note);
+        feeling.appendChild(flowerIcon);
+        feeling.appendChild(feelingText);
+
+        timeline.appendChild(record);
+    }
 }
 
 
