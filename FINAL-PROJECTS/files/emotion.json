@@ -86,5 +86,12 @@
         "intensity": 7,
         "note": "testing MongoDB",
         "timestamp": "2026-12-05T03:41:36.499Z"
+    },
+    {
+        "name": "Winnie",
+        "feeling": "Happy",
+        "intensity": 4,
+        "note": "SDFHAJ",
+        "timestamp": "2026-12-07T18:20:05.301Z"
     }
 ]

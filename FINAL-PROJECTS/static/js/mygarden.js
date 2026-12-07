@@ -10,6 +10,13 @@
 let grassImg;
 let flowerImages = [];
 
+//get the slider, the number display from HTML , form toggle button, feelingform , record button, panel form and records panel
+const feelingStrength = document.getElementById("feelingStrength");
+const strengthValue = document.getElementById("strengthValue");
+const toggleForm = document.getElementById("toggleForm");
+const feelingPanel = document.getElementById("feelingPanel");
+const plantFeeling = document.getElementById("plantFeeling");
+
 function preload() {
 
     grassImg = loadImage("/static/image/grass.png");
@@ -23,6 +30,85 @@ function preload() {
         Hopeful: loadImage("/static/image/hopeful.png"),
     }
 }
+
+// open and close for the feeling form
+toggleForm.addEventListener("click", function () {
+    feelingPanel.classList.toggle("open");
+})
+
+//update the number when the user moves the slider
+feelingStrength.addEventListener("input", function () {
+    strengthValue.textContent = feelingStrength.value
+})
+
+//listen for the form submission
+plantFeeling.addEventListener("submit", function (event) {
+
+    //stop the page from refreshing
+    event.preventDefault();
+
+    //get the name saved on the home page
+    let userName = localStorage.getItem("visitorName");
+
+    if (!userName || !userName.trim()) {
+        alert("please enter your name on the home page first");
+        window.location.href = "/";
+        return
+    }
+
+    //get the current data and time 
+    let currentTime = new Date();
+    let timestamp = currentTime.toISOString();
+    // console.log(currentTime);
+
+    //get the selected feeling
+    let selectedFeeling = document.querySelector('input[name=feeling]:checked');
+
+    //do not plant or save anything if the user did not choose a feeling
+    if (!selectedFeeling) {
+        alert("please select a feeling!");
+        return;
+    }
+
+    // //get the intensity from the slider
+    // let intensity = Number(feelingStrength.value);
+
+    //console.log("Total flowers:", flowers.length);
+
+    //collect the feeling informatino to send to the Flask server
+    let formData = new FormData();
+
+    //formData holds the same values the user entered in the form
+    formData.append("feeling", selectedFeeling.value);
+    formData.append("intensity", feelingStrength.value);
+    formData.append("note", plantFeeling.querySelector("textarea").value);
+    formData.append("timestamp", timestamp);
+    formData.append("name", userName.trim());
+
+    //use fetch with POST to save emotion through the flask route
+    fetch("/saveEmotion", {
+        method: "POST",
+        body: formData
+    })
+        //read the json response returned by flask
+        .then(response => response.json())
+        .then(data => {
+            console.log("emotion saved:", data);
+
+            //only close and reset the form after flask confirms the save
+            if (data.saved) {
+                feelingPanel.classList.remove("open");
+
+                //reset the form
+                plantFeeling.reset();
+
+                //update the slider number
+                strengthValue.textContent = feelingStrength.value
+            }
+
+        })
+
+})
 
 /**
  * SETUP 

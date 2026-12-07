@@ -8,36 +8,13 @@
 
 {% block content %}
 <div class="gardenIntro">
+
     <h1>My Emotion Garden</h1>
     <h2>Every feeling is part of my growth.</h2>
     <p>Watch your emotions grow over time.</p>
-    <div class="emotionLegend">
-        <div class="legendItem">
-            <span class="colorDot happy"></span>
-            <span>Happy</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot sad"></span>
-            <span>Sad</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot anxious"></span>
-            <span>Anxious</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot calm"></span>
-            <span>Calm</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot angry"></span>
-            <span>Angry</span>
-        </div>
-        <div class="legendItem">
-            <span class="colorDot hopeful"></span>
-            <span>Hopeful</span>
-        </div>
-    </div>
+
 </div>
+
 
 {#p5.js displays the interactive garden here#}
 <section class="plantCollect">
@@ -47,7 +24,6 @@
     </div>
 
     <button type="button" id="toggleForm"> 🌱 Plant My Feeling</button>
-
 
     <div class="feelingContainer" id="feelingPanel">
 
@@ -122,28 +98,14 @@
 
     {#display the emotion records saved in the json file#}
     <button type="button" id="toggleRecords"> 📖 Emotion Records</button>
-    <div class="emotionRecords" id="recordsPanel">
-        <h1> Emotion Records</h1>
+    <div class="myTimeLine">
+        <h2>Emotion TimeLine</h2>
+        <p>Every flower tells a story.</p>
+        <div id="personalTimeLine">
 
-        <table>
-            <tr>
-                <th>Time</th>
-                <th>Feeling</th>
-                <th>Intensity</th>
-                <th>Note</th>
-            </tr>
+        </div>
+    </div>
 
-            {#use a loop to create a table row for each saved emotion#}
-            {%for emotion in emotions%}
-            <tr>
-                <td>{{emotion.timestamp[:16].replace("T", " ")}}</td>
-                <td>{{emotion.feeling}}</td>
-                <td>{{emotion.intensity}}</td>
-                <td>{{emotion.note if emotion.note else"None"}}</td>
-            </tr>
-            {%endfor%}
-
-        </table>
 
     </div>
 
