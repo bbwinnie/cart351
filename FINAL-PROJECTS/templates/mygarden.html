@@ -1,17 +1,16 @@
 {% extends "base.html" %}
 
 {% block scriptblock %}
-<script src="{{ url_for('static', filename='js/garden.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/mygarden.js') }}" defer></script>
 <script src="{{url_for('static',filename='js/libraries/p5.min.js')}}"></script>
 <script src="{{url_for('static',filename='js/libraries/p5.sound.min.js')}}"></script>
 {% endblock %}
 
 {% block content %}
 <div class="gardenIntro">
-    <h1>The Emotion Garden</h1>
-    <h2>Every feeling deserves a place to grow.</h2>
-    <p>Plant a feeling and watch it bloom.</p>
-
+    <h1>My Emotion Garden</h1>
+    <h2>Every feeling is part of my growth.</h2>
+    <p>Watch your emotions grow over time.</p>
     <div class="emotionLegend">
         <div class="legendItem">
             <span class="colorDot happy"></span>

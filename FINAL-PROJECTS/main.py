@@ -16,22 +16,29 @@ dates = ["2026-11-20T12:00:00Z","2026-11-25T12:00:00Z",
          "2026-12-01T12:00:00Z","2026-12-04T12:00:00Z"]
 names =["Billy","Winnie","Lily","Alex","Sam"]
 
-load_dotenv()  # Load variables from .env and .flaskenv
-db_user = os.getenv('MONGODB_USERNAME')
-db_pass = os.getenv('MONGODB_PASSWORD')
-db_name = os.getenv('DATABASE_NAME')
-print(db_user)
+load_dotenv(override=True)
+
+db_user = os.getenv("MONGODB_USERNAME")
+db_pass = os.getenv("MONGODB_PASSWORD")
+db_name = os.getenv("DATABASE_NAME")
 
 uri = os.getenv("MONGODB_URI")
-uri = uri+f"/{db_name}?retryWrites=true&w=majority"
+uri = uri + f"/{db_name}?retryWrites=true&w=majority"
+
 app = Flask(__name__)
 
 app.config["MONGO_URI"] = uri
 
-mongo = PyMongo(app)
+mongo = PyMongo(
+    app,
+    username=db_user,
+    password=db_pass,
+    authSource="admin"
+)
+
+mongo.cx.admin.command("ping")
 emotionCollection = mongo.db["emotionGardenFinal"]
-print (mongo.db)
-print("Pinged your deployment. You successfully connected to MongoDB!")
+print("MongoDB connected successfully!")
 
 @app.route('/')
 def index():
