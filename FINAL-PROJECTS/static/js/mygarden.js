@@ -20,6 +20,14 @@ const feelingPanel = document.getElementById("feelingPanel");
 const plantFeeling = document.getElementById("plantFeeling");
 const toggleRecords = document.getElementById("toggleRecords");
 const recordsPanel = document.getElementById("recordsPanel");
+const currentVisitor = document.getElementById("currentVisitor");
+const changeVisitor = document.getElementById("changeVisitor");
+
+currentVisitor.textContent = localStorage.getItem("visitorName");
+
+changeVisitor.addEventListener("click", function () {
+    localStorage.removeItem("visitorName");
+})
 
 function preload() {
 
@@ -451,6 +459,59 @@ function displayMyTimeLine() {
 
         timeline.appendChild(record);
     }
+}
+
+//show emotion information when the mouse is over a flower
+function mouseMoved() {
+    let tooltip = document.getElementById("flowerTooltip");
+
+    //hide the tooltip first
+    tooltip.style.display = "none";
+
+    //check flower from the last one to the fist
+    for (let i = flowers.length - 1; i >= 0; i--) {
+
+        let f = flowers[i];
+
+        //skip background folowers without emotion data
+        if (!f.isEmotionFlower) {
+            continue;
+        }
+
+        //calculate the distance between mouse and flower
+        let distance = dist(mouseX, mouseY, f.x, f.y);
+
+        let flowerSize = f.growth * f.size;
+
+        if (f.stage === "pulsing") {
+            flowerSize = flowerSize * f.pulse;
+        }
+
+        //check if the mouse is over this flower
+        if (distance < 35 * flowerSize) {
+
+            //display the saved emotion information
+            tooltip.textContent =
+                "Feeling:" + f.feeling +
+                "\nIntensity:" + f.intensity +
+                "\nNote:" + (f.note || "No note") +
+                "\nData:" + new Date(f.timestamp).toLocaleString();
+
+            tooltip.style.display = "block";
+
+            // Show the tooltip next to the mouse
+            tooltip.style.left = (mouseX + 15) + "px";
+            tooltip.style.top = (mouseY + 15) + "px";
+
+            //position the tooltip near the mouse 
+            tooltip.style.left = Math.max(8, Math.min(mouseX + 15, width - tooltip.offsetWidth - 8) + "px");
+
+            tooltip.style.top = Math.max(8, Math.min(mouseY + 15, height - tooltip.offsetHeight - 8) + "px");
+
+            break;
+        }
+    }
+
 }
 
 

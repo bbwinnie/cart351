@@ -566,7 +566,7 @@ main:has(.plantCollect) {
 /*** current visitor ***/
 .visitorBar {
     position: absolute;
-    top: 95px;
+    top: 60px;
     right: 30px;
 
     display: flex;

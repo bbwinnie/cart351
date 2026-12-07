@@ -187,6 +187,8 @@ function preload() {
 */
 function setup() {
 
+    pixelDensity(1);
+
     // set the angle unit by degrees.
     angleMode(DEGREES);
 
@@ -693,15 +695,18 @@ function drawFlowers() {
         //draw the flower with its own growth
         let flowerImg = flowerImages[f.feeling];
 
+        push();
         if (selectedFlower !== null && f !== selectedFlower && !matchingFlowers.includes(f)) {
 
-            tint(255, 130);
+            drawingContext.globalAlpha = 0.5;
+        } else {
+            drawingContext.globalAlpha = 1;
         }
 
         drawBendingFlower(flowerImg, f.x, f.y, flowerSize, f.intensity, f.feeling);
 
-        noTint();
 
+        pop();
         //adding circle for new flower to help user see there flower
         if (f.stage === "growing" || f.stage === "pulsing") {
 
@@ -891,59 +896,6 @@ function mousePressed() {
             })
 
             matchingFlowers = matchingFlowers.slice(0, 5);
-
-            break;
-        }
-    }
-
-}
-
-//show emotion information when the mouse is over a flower
-function mouseMoved() {
-    let tooltip = document.getElementById("flowerTooltip");
-
-    //hide the tooltip first
-    tooltip.style.display = "none";
-
-    //check flower from the last one to the fist
-    for (let i = flowers.length - 1; i >= 0; i--) {
-
-        let f = flowers[i];
-
-        //skip background folowers without emotion data
-        if (!f.isEmotionFlower) {
-            continue;
-        }
-
-        //calculate the distance between mouse and flower
-        let distance = dist(mouseX, mouseY, f.x, f.y);
-
-        let flowerSize = f.growth * f.size;
-
-        if (f.stage === "pulsing") {
-            flowerSize = flowerSize * f.pulse;
-        }
-
-        //check if the mouse is over this flower
-        if (distance < 35 * flowerSize) {
-
-            //display the saved emotion information
-            tooltip.textContent =
-                "Feeling:" + f.feeling +
-                "\nIntensity:" + f.intensity +
-                "\nNote:" + (f.note || "No note") +
-                "\nData:" + new Date(f.timestamp).toLocaleString();
-
-            tooltip.style.display = "block";
-
-            // Show the tooltip next to the mouse
-            tooltip.style.left = (mouseX + 15) + "px";
-            tooltip.style.top = (mouseY + 15) + "px";
-
-            //position the tooltip near the mouse 
-            tooltip.style.left = Math.max(8, Math.min(mouseX + 15, width - tooltip.offsetWidth - 8) + "px");
-
-            tooltip.style.top = Math.max(8, Math.min(mouseY + 15, height - tooltip.offsetHeight - 8) + "px");
 
             break;
         }
