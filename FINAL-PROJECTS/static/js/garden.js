@@ -705,7 +705,6 @@ function drawFlowers() {
 
         drawBendingFlower(flowerImg, f.x, f.y, flowerSize, f.intensity, f.feeling);
 
-
         pop();
         //adding circle for new flower to help user see there flower
         if (f.stage === "growing" || f.stage === "pulsing") {

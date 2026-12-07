@@ -11,6 +11,7 @@ let grassImg;
 let flowerImages = [];
 let myEmotions = [];
 let leafImg;
+let hoveredEmotion = null;
 
 //get the slider, the number display from HTML , form toggle button, feelingform , record button, panel form and records panel
 const feelingStrength = document.getElementById("feelingStrength");
@@ -302,8 +303,12 @@ function drawPlant() {
 /**
  * draw the plant using turtle graphics
  * based on the Coding train's l-system example
+ * https://editor.p5js.org/codingtrain/sketches/QmTx-Y_UP
  */
 function turtle(sentence, generations) {
+
+
+    //update flower position every frame
 
 
     let branchLength = Math.min(100, (height - 30) / generations);
@@ -360,7 +365,24 @@ function turtle(sentence, generations) {
                     noStroke();
                     imageMode(CENTER);
 
-                    image(flowerImg, 0, 0, flowerW, flowerH, 0, 0, 64, 43);
+                    // only blink the flower's timeline record is hovered
+                    if (emotion === hoveredEmotion) {
+
+                        // Blink the corresponding flower
+                        if (floor(frameCount / 15) % 2 === 0) {
+                            image(flowerImg, 0, 0, flowerW, flowerH, 0, 0, 64, 43);
+                        }
+
+                    } else {
+
+                        // Draw all other flowers normally
+                        image(flowerImg, 0, 0, flowerW, flowerH, 0, 0, 64, 43);
+                    }
+
+                    // image(flowerImg, 0, 0, flowerW, flowerH, 0, 0, 64, 43);
+
+                    // //restore opacity
+                    // drawingContext.globalAlpha = 1;
 
                     pop();
 
@@ -409,6 +431,17 @@ function displayMyTimeLine() {
         //create one record card
         let record = document.createElement("div");
         record.className = "timelineRecord " + emotion.feeling.toLowerCase();
+
+        record.addEventListener("mouseenter", function () {
+            hoveredEmotion = emotion;
+
+            console.log("Hover feeling:", emotion.feeling);
+            console.log("Flower index:", myEmotions.indexOf(emotion));
+        })
+
+        record.addEventListener("mouseleave", function () {
+            hoveredEmotion = null;
+        })
 
         //create the date
         let date = document.createElement("div");
@@ -461,58 +494,58 @@ function displayMyTimeLine() {
     }
 }
 
-//show emotion information when the mouse is over a flower
-function mouseMoved() {
-    let tooltip = document.getElementById("flowerTooltip");
+// //show emotion information when the mouse is over a flower
+// function mouseMoved() {
+//     let tooltip = document.getElementById("flowerTooltip");
 
-    //hide the tooltip first
-    tooltip.style.display = "none";
+//     //hide the tooltip first
+//     tooltip.style.display = "none";
 
-    //check flower from the last one to the fist
-    for (let i = flowers.length - 1; i >= 0; i--) {
+//     //check flower from the last one to the fist
+//     for (let i = flowers.length - 1; i >= 0; i--) {
 
-        let f = flowers[i];
+//         let f = flowers[i];
 
-        //skip background folowers without emotion data
-        if (!f.isEmotionFlower) {
-            continue;
-        }
+//         //skip background folowers without emotion data
+//         if (!f.isEmotionFlower) {
+//             continue;
+//         }
 
-        //calculate the distance between mouse and flower
-        let distance = dist(mouseX, mouseY, f.x, f.y);
+//         //calculate the distance between mouse and flower
+//         let distance = dist(mouseX, mouseY, f.x, f.y);
 
-        let flowerSize = f.growth * f.size;
+//         let flowerSize = f.growth * f.size;
 
-        if (f.stage === "pulsing") {
-            flowerSize = flowerSize * f.pulse;
-        }
+//         if (f.stage === "pulsing") {
+//             flowerSize = flowerSize * f.pulse;
+//         }
 
-        //check if the mouse is over this flower
-        if (distance < 35 * flowerSize) {
+//         //check if the mouse is over this flower
+//         if (distance < 35 * flowerSize) {
 
-            //display the saved emotion information
-            tooltip.textContent =
-                "Feeling:" + f.feeling +
-                "\nIntensity:" + f.intensity +
-                "\nNote:" + (f.note || "No note") +
-                "\nData:" + new Date(f.timestamp).toLocaleString();
+//             //display the saved emotion information
+//             tooltip.textContent =
+//                 "Feeling:" + f.feeling +
+//                 "\nIntensity:" + f.intensity +
+//                 "\nNote:" + (f.note || "No note") +
+//                 "\nData:" + new Date(f.timestamp).toLocaleString();
 
-            tooltip.style.display = "block";
+//             tooltip.style.display = "block";
 
-            // Show the tooltip next to the mouse
-            tooltip.style.left = (mouseX + 15) + "px";
-            tooltip.style.top = (mouseY + 15) + "px";
+//             // Show the tooltip next to the mouse
+//             tooltip.style.left = (mouseX + 15) + "px";
+//             tooltip.style.top = (mouseY + 15) + "px";
 
-            //position the tooltip near the mouse 
-            tooltip.style.left = Math.max(8, Math.min(mouseX + 15, width - tooltip.offsetWidth - 8) + "px");
+//             //position the tooltip near the mouse 
+//             tooltip.style.left = Math.max(8, Math.min(mouseX + 15, width - tooltip.offsetWidth - 8) + "px");
 
-            tooltip.style.top = Math.max(8, Math.min(mouseY + 15, height - tooltip.offsetHeight - 8) + "px");
+//             tooltip.style.top = Math.max(8, Math.min(mouseY + 15, height - tooltip.offsetHeight - 8) + "px");
 
-            break;
-        }
-    }
+//             break;
+//         }
+//     }
 
-}
+// }
 
 
 
