@@ -9,6 +9,7 @@
 
 let grassImg;
 let flowerImages = [];
+let myEmotions = [];
 
 //get the slider, the number display from HTML , form toggle button, feelingform , record button, panel form and records panel
 const feelingStrength = document.getElementById("feelingStrength");
@@ -70,11 +71,6 @@ plantFeeling.addEventListener("submit", function (event) {
         return;
     }
 
-    // //get the intensity from the slider
-    // let intensity = Number(feelingStrength.value);
-
-    //console.log("Total flowers:", flowers.length);
-
     //collect the feeling informatino to send to the Flask server
     let formData = new FormData();
 
@@ -104,6 +100,9 @@ plantFeeling.addEventListener("submit", function (event) {
 
                 //update the slider number
                 strengthValue.textContent = feelingStrength.value
+
+                //reload personal emotions after saving
+                loadMyEmotion();
             }
 
         })
@@ -155,7 +154,9 @@ function draw() {
 
     drawGrass();
 
+    loadMyEmotion();
 
+    drawPlant();
 }
 
 /**
@@ -171,7 +172,77 @@ function drawGrass() {
         }
     }
 
-    image(flowerImages.Happy, width / 2 - 32, height / 2 - 32, 64, 64);
 }
 
+
+function loadMyEmotion() {
+
+    //get the visitor's name from localStorage
+    let userName = localStorage.getItem("visitorName");
+
+    if (!userName) {
+        return;
+    }
+
+    //request the visitor's emotions from Flask
+    fetch("/getMyEmotions?name=" + encodeURIComponent(userName.trim()))
+        .then(response => response.json())
+        .then(data => {
+
+            //store the emotion records
+            myEmotions = data.emotions;
+
+            console.log("My emotions:", myEmotions);
+        })
+}
+
+/**
+ * draw the main stem and branches of the personal plant
+ */
+function drawPlant() {
+
+    //set the position of the plant
+    let centerX = width / 2;
+    let bottomY = height - 30;
+    let topY = height * 0.2;
+
+    //set the number of branches
+    let branchCount = 8;
+
+    //calculate the space between branches
+    let branchGap = (bottomY - topY) / (branchCount + 1);
+
+    //set the stem color
+    stroke("#557A4C");
+    strokeCap(SQUARE);
+    noFill();
+
+    //draw the branches
+    strokeWeight(5);
+
+    for (let i = 0; i < branchCount; i++) {
+        //calculate the branch position
+        let y = bottomY - (i + 1) * branchGap;
+        //alternate between left and right
+        let direction;
+
+        if (i % 2 === 0) {
+            direction = -1;
+        } else {
+            direction = 1;
+        }
+
+        //calculate the branch endpoint
+        let tipX = centerX + direction * Math.min(width * 0.2, 110);
+        let tipY = y - 25;
+
+        //draw one branch
+        line(centerX, y, tipX, tipY);
+
+    }
+
+    strokeWeight(8);
+    line(centerX, bottomY, centerX, topY);
+    noStroke();
+}
 
