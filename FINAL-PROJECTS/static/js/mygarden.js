@@ -10,6 +10,7 @@
 let grassImg;
 let flowerImages = [];
 let myEmotions = [];
+let leafImg;
 
 //get the slider, the number display from HTML , form toggle button, feelingform , record button, panel form and records panel
 const feelingStrength = document.getElementById("feelingStrength");
@@ -30,7 +31,14 @@ function preload() {
         Angry: loadImage("/static/image/angry.png"),
         Hopeful: loadImage("/static/image/hopeful.png"),
     }
+
+    leafImg = loadImage("/static/image/leave.png")
 }
+
+//open and close the records panel
+toggleRecords.addEventListener("click", function () {
+    recordsPanel.classList.toggle("open");
+})
 
 // open and close for the feeling form
 toggleForm.addEventListener("click", function () {
@@ -142,7 +150,10 @@ function setup() {
     //start observing the garden
     observer.observe(garden);
 
+    loadMyEmotion();
+
 }
+
 
 /**
  * Draw
@@ -153,8 +164,6 @@ function draw() {
     background('#f6f3e9');
 
     drawGrass();
-
-    loadMyEmotion();
 
     drawPlant();
 }
@@ -196,53 +205,131 @@ function loadMyEmotion() {
         })
 }
 
+
+function generateLSystem(generations) {
+
+    let sentence = "X";
+
+    for (let i = 0; i < generations; i++) {
+        sentence = sentence.replaceAll("X", "F[+X][-X]")
+    }
+
+    return sentence
+}
+
 /**
  * draw the main stem and branches of the personal plant
  */
 function drawPlant() {
 
-    //set the position of the plant
-    let centerX = width / 2;
-    let bottomY = height - 30;
-    let topY = height * 0.2;
+    //get the number of personal emotions
+    let emotionCount = myEmotions.length;
 
-    //set the number of branches
-    let branchCount = 8;
+    //start with one generation
+    let generations = 1;
 
-    //calculate the space between branches
-    let branchGap = (bottomY - topY) / (branchCount + 1);
+    while (Math.pow(2, generations) < emotionCount) {
+        generations++;
+    }
 
-    //set the stem color
-    stroke("#557A4C");
+    //generate the l-system string
+    let sentence = generateLSystem(generations);
+
+    //draw the l-system plant
+    turtle(sentence, generations);
+}
+
+/**
+ * draw the plant using turtle graphics
+ * based on the Coding train's l-system example
+ */
+function turtle(sentence, generations) {
+
+
+    let branchLength = Math.min(100, (height - 30) / generations);
+    let angle = radians(25 + sin(frameCount * 0.02) * 3);
+
+    push();
+
+    //start at the bottom center
+    translate(width / 2, height - 30);
+    rotate(radians(1.5) * sin(frameCount * 0.015));
+
+    stroke("#447a4c");
+    strokeWeight(7);
     strokeCap(SQUARE);
     noFill();
 
-    //draw the branches
-    strokeWeight(5);
+    //track with emotion we are drawing
+    let flowerIndex = 0;
 
-    for (let i = 0; i < branchCount; i++) {
-        //calculate the branch position
-        let y = bottomY - (i + 1) * branchGap;
-        //alternate between left and right
-        let direction;
+    //read each character
+    for (var i = 0; i < sentence.length; i++) {
+        var current = sentence.charAt(i);
 
-        if (i % 2 === 0) {
-            direction = -1;
-        } else {
-            direction = 1;
+        if (current == "F") {
+            line(0, 0, 0, -branchLength);
+            translate(0, -branchLength);
+        } else if (current === "X") {
+            //check if there is an emtion for this flower
+            if (flowerIndex < myEmotions.length) {
+
+                let emotion = myEmotions[flowerIndex];
+
+                //get the image for this feeling
+                let flowerImg = flowerImages[emotion.feeling];
+
+                //get the intensity of this emotion
+                let intensity = Number(emotion.intensity);
+
+                //map intensity to flower size
+                let flowerScale = map(intensity, 0, 10, 0.8, 1.5);
+
+                //calculate the flower size
+                let flowerW = 60 * flowerScale;
+                let flowerH = 45 * flowerScale;
+
+                if (flowerImg) {
+                    push();
+
+                    //draw a short branch for the flower
+                    line(0, 0, 0, -branchLength * 0.4);
+                    translate(0, -branchLength * 0.4);
+
+                    //draw only the flower head
+                    noStroke();
+                    imageMode(CENTER);
+
+                    image(flowerImg, 0, 0, flowerW, flowerH, 0, 0, 64, 43);
+
+                    pop();
+
+                }
+
+                //move to the next emtion
+                flowerIndex++;
+            } else {
+                push();
+                noStroke();
+                imageMode(CENTER);
+                image(leafImg, 0, 0, 45, 45);
+                pop();
+            }
+
+        } else if (current == "+") {
+            rotate(angle);
+        } else if (current == "-") {
+            rotate(-angle)
+        } else if (current == "[") {
+            push();
+        } else if (current == "]") {
+            pop();
         }
-
-        //calculate the branch endpoint
-        let tipX = centerX + direction * Math.min(width * 0.2, 110);
-        let tipY = y - 25;
-
-        //draw one branch
-        line(centerX, y, tipX, tipY);
-
     }
 
-    strokeWeight(8);
-    line(centerX, bottomY, centerX, topY);
-    noStroke();
+    pop();
 }
+
+
+
 
