@@ -59,10 +59,10 @@ Steyerl, Hito. (2016). A Sea of Data: Apophenia and Pattern (Mis-)Recognition. e
 
 [moving-grass by maileenb](https://editor.p5js.org/maileenb/sketches/Dlyu4Sp6v) — Reference for gentle plant movement.
 
--[CP1 - Getting Portions of an Image](https://editor.p5js.org/jeffThompson/sketches/oLiww5UE9) - Reference for  divide an image into horizontal slices 
+[CP1 - Getting Portions of an Image](https://editor.p5js.org/jeffThompson/sketches/oLiww5UE9) - Reference for  divide an image into horizontal slices 
 
--[Fractal Trees - L-System](https://editor.p5js.org/codingtrain/sketches/QmTx-Y_UP) - Reference for L-System and Turtle Graphics
+[Fractal Trees - L-System](https://editor.p5js.org/codingtrain/sketches/QmTx-Y_UP) - Reference for L-System and Turtle Graphics
 
-- [Aseprite](https://www.aseprite.org/) - create the pixel art flowers, leaves, and grass tiles for my Emotion Garden.
+[Aseprite](https://www.aseprite.org/) - create the pixel art flowers, leaves, and grass tiles for my Emotion Garden.
 
 
