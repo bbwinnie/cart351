@@ -5,38 +5,44 @@ Emotion garden is an interactive website where people can express their feelings
 
 ## Project Description 
 
-Emotion Garden started with a simple idea: everyone has feelings they want to share, but sometimes it is difficult to say them out loud. People may not know how to explain their feelings or may not want to talk to friends and family about them. I believe that expressing a difficult feeling can make it a little lighter. It may not solve the problem, but it can be a first step toward feeling better. I waned to make a space where people could leave their thoughs without needing to stat a conversation. I also wanted to remind visitors that they are not the only people who experience sadness or anxiety. 
+    Emotion Garden is a continuation of my Mini Project One. I wanted to create a website where people could expresss their emotions. We experience many different feelings, but sometimes we do not want to share them with our friends or family. Some feeling are difficult to explain, and sometimes we do not know how to deal with them. I believe that when we talk about our emotions or write them down, we give them an outlet, although expressing our feelings may not solve the problems we are facing, it may help us feel less overwhelmed and understand ourslves better. This idea became the motivation behind my project.
 
-I chose flowers becuase they remind me of emotions. Flowers have different colors and change with their surrounding. They bloom in sunshine and can wilt in bad weather. Similarly, our feelings can be bright one day and quiet the next. I wanted every emotion to have a plave in the garden. A sad flower matters just as much as a happy one. 
+    I chose flowers to represent emotions becuase flowers come in different shapes and colors. In my garden, users can choose from six emotions: happiness, sadness, anxiety, calmness, angry and hope. They can record the intensity of their feelings and leave a not if they want. Each emotion becomes a flower, and it's intensity influences its size. I do no want to divide emotions into good and bad categories. Even uncomfortable feelings deserve a place in the garden. By turning every emotion into a flower, I want to encourage users to express and accept their feelings rather than hide them. 
 
-Emotion Garden is an interactive website built with HTML,CSS,JavaScript,p5.js,Python Flask, and JSON. Users can choose Happy, Sad, Anxious, Calm, Angry, or Hopeful, select an intensity from 0 to 10, and leave an optional note. Each feeling has a base color. I use p5.js map() to turn intensity into flower size and rotation speed, and lerpColor() to mix the emotion color with white. Lower intensity creates a lighter color and a smaller, slower flower. I wanted viewers to see the strength of a feeling instead of only reading a number.
+    For the second versin, I wanted to explore the relationship between personal and collective emotions.I divided the project into a public garden and a personal garden. In the public garden, users can see flowers planted by different people. When they select a flower, nearby flowers repressenting the same emotion are highlighted. User can also recognize their own flowers through a different background. I hop these interactions remind people that they are not alone in experiencing certain feelings. In the personal garden, their emotional records become part of a growing plant. As users record more emotions, the plant develpos more branches. THis represents how different emotional experiences accumulate over time and become part of personal growth.
 
-New emotion flowers move through three animation stages: growing, plusing, and spinning. Random values change their positions and numbers of petals, so the garden does not look eactly the same each time. For the background, I divide the canvas into a grid and add small random offsets to spread decorative flowers more evenly. I use noise() to give the leaves gentle movement. I looked at son's flowers sketch for drawing flowers from simple shapes and maileenb's moving-grass sketch for moving plants. 
+    Nature was an important source of inspiration for my visual design. I associate rain with sadness, wind with anxiety, and sunrise with hope. I developed six weather effects based on these associations. The weather also reflects the average intensity of emotional records in the database. I adapted ideas from my previous data visuallization exercise to create these effects. For the personal garden, I explored The Coding Train's L-system example, which inspired mw to use a branching plant to represent emotional history. I created pixel art flowers to give each emotion its own visual identity.
 
-The project also connects the browser to Flask. When a user plants a feeling, JavaScript sends its data through a POST request. Flask saves the emotion, intensity, note, and time in a JSON file. When the garden is opened again, the saved records are loaded and turned into flowers. Visitors can hover over these flowers to read their information, and they can review past entries in the Emotion Records table. I wanted thhis record feature becuase a happy note from an earlier day might offer comfort during a difficult moment. 
-
-Two course readings helped me think about the limits of this process. In The Point of Collection, Mini Onuoha explains why the way we collect information matters. My form offers only six emotions and a number from 0 to 10, even though real feelings are more complicated. The optional note allows people to say more in their own words. Hito Steyerl's A Sea of Data made me think about how we interpret patterns. A big, fast-moving flower may suggest a strong feeling, but it cannot show the full story behind it. The flowers are viual translations of what users choose to share, not an automatic disagnosis or AI emotion recognition. 
-
-My expected outcome is a gentle garden where people feel comfortable expressing themselves. I hope visitors can look back at happy memories, accept difficult emotions, and see that many different feelings can exist together. A flower cannot fix a problem, but it may offer a small moment of comfort and remind someone that they are not alone. 
-
-I also used ChatGPT during this project. I mainly used it to help me understand my professor's Flask lecture notes and exmple code. After understanding these concepts, I modified the code myself to connect Flask with JS and save emotion data in JSON. I also used ChatGPT to help me understand some errors during debugging.
+    Through this project, I hope to create a welcoming experience instead of presenting emotional records only through numbers or charts. The soft colors, moving flowers, and changing weather are intended to make the garden feel alive. Emotion Garden is not designed to diagnose mental health conditions or replace professional support. Instead, it offers a creative way to express emotions, reflect on past experiences, and recognize shared feelings. I hopw users can understadn that difficult emotions are also natural part of life and they every feeling deserves a place to grow.
 
 ## Project Screenshots
 
 1. Home Page
-![Home_page](./screenshots/homePage.png)
+![Home_page](./screenshots/homePages.png)
 
-2.Plant Your Feeling Form 
-![Plant_your_feeling](./screenshots/plantYourFeeling.png)
+2. Emotion Garden
+![Emotion_Garden](./screenshots/gardenAll.png)
 
-3.Emotion Garden 
-![Emotion_Garden](./screenshots/gardenPage.png)
+3. Personal Emotion Garden
+![Personal_Emotion_Garden](./screenshots/mygarden.png)
 
-4.Emotion Records 
-![Emotion_Records](./screenshots/emotionRecords.png)
+4.Sunny(Happy) 
+![Sunny(Happy)](./screenshots/sunny.png)
 
-5.Hover Tooltip
-![Hover_Tooltip](./screenshots/flowerTooltip.png)
+5.Rainy(Sad)
+![Rainy(Sad)](./screenshots/rainy.png)
+
+6.Windy(Anxious)
+![Windy(Anxious)](./screenshots/windy.png)
+
+7.Snowy(Clam)
+![Snowy(Clam)](./screenshots/snowy.png)
+
+8.stormy(Angry)
+![stormy(Angry)](./screenshots/angry.png)
+
+9.Sunrise(Hopeful)
+![Sunrise(Hopeful)](./screenshots/hopeful.png)
 
 ## References and Resources 
 
