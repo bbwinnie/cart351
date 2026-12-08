@@ -5,15 +5,15 @@ Emotion garden is an interactive website where people can express their feelings
 
 ## Project Description 
 
-    Emotion Garden is a continuation of my Mini Project One. I wanted to create a website where people could expresss their emotions. We experience many different feelings, but sometimes we do not want to share them with our friends or family. Some feeling are difficult to explain, and sometimes we do not know how to deal with them. I believe that when we talk about our emotions or write them down, we give them an outlet, although expressing our feelings may not solve the problems we are facing, it may help us feel less overwhelmed and understand ourslves better. This idea became the motivation behind my project.
+Emotion Garden is a continuation of my Mini Project One. I wanted to create a website where people could expresss their emotions. We experience many different feelings, but sometimes we do not want to share them with our friends or family. Some feeling are difficult to explain, and sometimes we do not know how to deal with them. I believe that when we talk about our emotions or write them down, we give them an outlet, although expressing our feelings may not solve the problems we are facing, it may help us feel less overwhelmed and understand ourslves better. This idea became the motivation behind my project.
 
-    I chose flowers to represent emotions becuase flowers come in different shapes and colors. In my garden, users can choose from six emotions: happiness, sadness, anxiety, calmness, angry and hope. They can record the intensity of their feelings and leave a not if they want. Each emotion becomes a flower, and it's intensity influences its size. I do no want to divide emotions into good and bad categories. Even uncomfortable feelings deserve a place in the garden. By turning every emotion into a flower, I want to encourage users to express and accept their feelings rather than hide them. 
+I chose flowers to represent emotions becuase flowers come in different shapes and colors. In my garden, users can choose from six emotions: happiness, sadness, anxiety, calmness, angry and hope. They can record the intensity of their feelings and leave a not if they want. Each emotion becomes a flower, and it's intensity influences its size. I do no want to divide emotions into good and bad categories. Even uncomfortable feelings deserve a place in the garden. By turning every emotion into a flower, I want to encourage users to express and accept their feelings rather than hide them. 
 
-    For the second versin, I wanted to explore the relationship between personal and collective emotions.I divided the project into a public garden and a personal garden. In the public garden, users can see flowers planted by different people. When they select a flower, nearby flowers repressenting the same emotion are highlighted. User can also recognize their own flowers through a different background. I hop these interactions remind people that they are not alone in experiencing certain feelings. In the personal garden, their emotional records become part of a growing plant. As users record more emotions, the plant develpos more branches. THis represents how different emotional experiences accumulate over time and become part of personal growth.
+For the second versin, I wanted to explore the relationship between personal and collective emotions.I divided the project into a public garden and a personal garden. In the public garden, users can see flowers planted by different people. When they select a flower, nearby flowers repressenting the same emotion are highlighted. User can also recognize their own flowers through a different background. I hop these interactions remind people that they are not alone in experiencing certain feelings. In the personal garden, their emotional records become part of a growing plant. As users record more emotions, the plant develpos more branches. THis represents how different emotional experiences accumulate over time and become part of personal growth.
 
-    Nature was an important source of inspiration for my visual design. I associate rain with sadness, wind with anxiety, and sunrise with hope. I developed six weather effects based on these associations. The weather also reflects the average intensity of emotional records in the database. I adapted ideas from my previous data visuallization exercise to create these effects. For the personal garden, I explored The Coding Train's L-system example, which inspired mw to use a branching plant to represent emotional history. I created pixel art flowers to give each emotion its own visual identity.
+Nature was an important source of inspiration for my visual design. I associate rain with sadness, wind with anxiety, and sunrise with hope. I developed six weather effects based on these associations. The weather also reflects the average intensity of emotional records in the database. I adapted ideas from my previous data visuallization exercise to create these effects. For the personal garden, I explored The Coding Train's L-system example, which inspired mw to use a branching plant to represent emotional history. I created pixel art flowers to give each emotion its own visual identity.
 
-    Through this project, I hope to create a welcoming experience instead of presenting emotional records only through numbers or charts. The soft colors, moving flowers, and changing weather are intended to make the garden feel alive. Emotion Garden is not designed to diagnose mental health conditions or replace professional support. Instead, it offers a creative way to express emotions, reflect on past experiences, and recognize shared feelings. I hopw users can understadn that difficult emotions are also natural part of life and they every feeling deserves a place to grow.
+Through this project, I hope to create a welcoming experience instead of presenting emotional records only through numbers or charts. The soft colors, moving flowers, and changing weather are intended to make the garden feel alive. Emotion Garden is not designed to diagnose mental health conditions or replace professional support. Instead, it offers a creative way to express emotions, reflect on past experiences, and recognize shared feelings. I hopw users can understadn that difficult emotions are also natural part of life and they every feeling deserves a place to grow.
 
 ## Project Screenshots
 
@@ -26,24 +26,21 @@ Emotion garden is an interactive website where people can express their feelings
 3. Personal Emotion Garden
 ![Personal_Emotion_Garden](./screenshots/mygarden.png)
 
-4.Sunny(Happy) 
-![Sunny(Happy)](./screenshots/sunny.png)
+4. Weather Visualization
+| Sunny — Happy | Rainy — Sad |
+| :---: | :---: |
+| ![Sunny](screenshots/sunny.png) | ![Rainy](screenshots/rainy.png) |
+| Warm sunlight represents happiness. | Falling raindrops represent sadness. |
 
-5.Rainy(Sad)
-![Rainy(Sad)](./screenshots/rainy.png)
+| Windy — Anxious | Snowy — Calm |
+| :---: | :---: |
+| ![Windy](screenshots/windy.png) | ![Snowy](screenshots/snowy.png) |
+| Strong wind represents anxiety. | Falling snowflakes represent calmness. |
 
-6.Windy(Anxious)
-![Windy(Anxious)](./screenshots/windy.png)
-
-7.Snowy(Clam)
-![Snowy(Clam)](./screenshots/snowy.png)
-
-8.stormy(Angry)
-![stormy(Angry)](./screenshots/angry.png)
-
-9.Sunrise(Hopeful)
-![Sunrise(Hopeful)](./screenshots/hopeful.png)
-
+| Stormy — Angry | Sunrise — Hopeful |
+| :---: | :---: |
+| ![Stormy](screenshots/stormy.png) | ![Sunrise](screenshots/sunrise.png) |
+| Heavy rain and lightning represent anger. | Warm morning light represents hope. |
 ## References and Resources 
 
 # Course Readings
