@@ -194,4 +194,50 @@ def saveEmotion():
     emotionCollection.insert_one(newEmotion)
     return {"saved":True}
 
+@app.route("/deleteEmotion",methods =["POST"])
+def deleteEmotion():
+
+    data = request.get_json()
+
+    name = str(data.get("name","")).strip()
+    feeling = data.get("feeling")
+    intensity =int(data["intensity"])
+    note = data.get("note","")
+    timestamp = data.get("timestamp")
+
+    query = {
+        "name":name,
+        "feeling": feeling,
+        "intensity":intensity,
+        "note":note,
+        "timestamp":timestamp
+    }
+
+    with open("files/emotion.json","r") as jsonFile:
+        emotions = json.load(jsonFile)
+
+    jsonDeleted = False
+
+    for emotion in emotions:
+        if (
+            emotion.get("name") == name
+            and emotion.get("feeling")== feeling
+            and emotion.get("intensity") == intensity
+            and emotion.get("note") == note
+            and emotion.get("timestamp") == timestamp
+        ):
+            emotions.remove(emotion)
+            jsonDeleted = True
+            break
+
+    result = emotionCollection.delete_one(query)
+
+    if jsonDeleted:
+        with open("files/emotion.json", "w") as jsonFile:
+            json.dump(emotions, jsonFile, indent=4)
+
+    if result.deleted_count == 0 and not jsonDeleted:
+        return {"deleted": False}, 404
+
+    return {"deleted": True}
 app.run(debug=True)

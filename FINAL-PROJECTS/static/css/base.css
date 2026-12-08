@@ -819,6 +819,20 @@ main:has(.plantCollect) {
     margin-bottom: 15px;
 }
 
+/* Highlight the hovered timeline record */
+.myTimeLine .timelineRecord:hover {
+    background-color: #E0EAD9;
+    border-color: #8FA88A;
+    cursor: pointer;
+}
+
+/* Darken the text on hover */
+.myTimeLine .timelineRecord:hover .recordFeeling,
+.myTimeLine .timelineRecord:hover .recordDate,
+.myTimeLine .timelineRecord:hover .recordNote {
+    color: #2F593F;
+}
+
 .myTimeLine .timelineRecord::before {
     content: "";
     position: absolute;
@@ -903,4 +917,51 @@ main:has(.plantCollect) {
     color: #697365;
     margin: 0;
     overflow-wrap: anywhere;
+}
+
+/* Left: Garden */
+.plantCollect:has(.myTimeLine) #p5gardenCanvas {
+    left: 15px;
+    right: calc(35% + 10px);
+}
+
+/* Right: Timeline */
+.plantCollect .myTimeLine {
+    top: 0;
+    bottom: 15px;
+    left: calc(65% + 10px);
+    right: 15px;
+
+    width: auto;
+    max-width: none;
+    max-height: none;
+
+    overflow-y: auto;
+
+    transform: none;
+    visibility: visible;
+    transition: none;
+}
+
+/* Hide the old timeline button */
+.plantCollect:has(.myTimeLine) #toggleRecords {
+    display: none;
+}
+
+/* Delete emotion button */
+.deleteEmotionBtn {
+    display: block;
+    margin: 12px 0 0 auto;
+    padding: 6px 12px;
+    background-color: transparent;
+    color: #b66b6b;
+    border: 1px solid #d8aaaa;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.deleteEmotionBtn:hover {
+    background-color: #b66b6b;
+    color: white;
 }

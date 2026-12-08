@@ -40,6 +40,21 @@ let rightLeafX;
 let rightLeafY;
 let sway;
 
+let flowerImages = {};
+
+function preload() {
+
+    flowerImages = {
+        Happy: loadImage("/static/image/happy.png"),
+        Sad: loadImage("/static/image/sad.png"),
+        Anxious: loadImage("/static/image/anxious.png"),
+        Calm: loadImage("/static/image/calm.png"),
+        Angry: loadImage("/static/image/angry.png"),
+        Hopeful: loadImage("/static/image/hopeful.png"),
+    }
+
+}
+
 //set the flower color
 let flowerColor = ['#F5C0F0',
     '#818cee',
@@ -59,6 +74,8 @@ function setup() {
     let canvas = createCanvas(windowWidth, 400);
     canvas.parent("p5FlowerCanvas");
 
+    noSmooth();
+
     // set the angle unit by degrees.
     angleMode(DEGREES);
 
@@ -67,7 +84,10 @@ function setup() {
         flowers.push({
             //spred flowers across the canse with small random changes
             x: (i + 0.5) * width / 30 + random(-10, 10),
-
+            img: random(Object.values(flowerImages)),
+            size: random(0.8, 1.3),
+            swayOffset: random(360),
+            swaySpeed: random(0.6, 1.0),
             //give each flower a random height,color,petals
             y: random(180, 300),
             color: random(flowerColor),
@@ -89,10 +109,10 @@ function draw() {
     for (let f of flowers) {
 
         // use sine to create a smooth swaying movement
-        sway = 15 * sin(frameCount * 0.8);
+        sway = 15 * sin(frameCount * f.swaySpeed + f.swayOffset);
 
         //draw the flower with its position, color,petals and sway
-        flower(f.x, f.y, f.color, f.petalCount, sway);
+        flower(f.x, f.y, f.img, f.size, sway);
     }
 
 }
@@ -101,7 +121,7 @@ function draw() {
  *Flower
  *Draw one flower with two leaves, a curved stem, petals and a stamen
  */
-function flower(x, y, flowerColor, petalCount, sway) {
+function flower(x, y, flowerImg, flowerSize, sway) {
 
     //find the left leaf position on the curved stem
     leftLeafX = bezierPoint(
@@ -147,23 +167,16 @@ function flower(x, y, flowerColor, petalCount, sway) {
 
     //draw the petal
     push();
-    translate(x + sway, y);
     noStroke();
-    fill(flowerColor);
-    //repeat and rotate each petal 
-    for (let i = 0; i < petalCount; i++) {
-        ellipse(0, 25, 15, 30);
-        rotate(360 / petalCount);
-    }
+    imageMode(CENTER);
+    // Display the PNG at the top of the stem
+    image(
+        flowerImg,
+        x + sway, y,
+        130 * flowerSize, 88 * flowerSize,
+        0, 0, 64, 43
+    );
     pop();
-
-    //draw the stamen
-    push();
-    fill('#faf75b');
-    noStroke();
-    ellipse(x + sway, y, 40);
-    pop();
-
 }
 
 /**

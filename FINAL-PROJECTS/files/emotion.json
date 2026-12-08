@@ -107,12 +107,5 @@
         "intensity": 5,
         "note": "test test",
         "timestamp": "2026-12-07T23:05:07.644Z"
-    },
-    {
-        "name": "Billy",
-        "feeling": "Anxious",
-        "intensity": 5,
-        "note": "test test  test",
-        "timestamp": "2026-12-07T23:12:35.852Z"
     }
 ]
