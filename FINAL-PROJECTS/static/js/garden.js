@@ -122,6 +122,7 @@ plantFeeling.addEventListener("submit", function (event) {
 
         //store the emotion information
         isEmotionFlower: true,
+        name: userName.trim(),
         feeling: selectedFeeling.value,
         intensity: intensity,
         note: plantFeeling.querySelector("textarea").value,
@@ -294,7 +295,7 @@ function setupFeelingFilters() {
             currentWeather = feelingWeather[weatherFeeling];
 
             //get the average intensity from mongoDB
-            loadWeatherIntensity(weatherFeeling);
+            loadWeatherIntensity(feeling);
 
             //romove the previous active button
             for (let b of filterButtons) {
@@ -552,7 +553,7 @@ function displayStormy() {
     //set the lightning frequency
     let duration = map(averageWeatherIntensity, 0, 10, 12, 6);
 
-    lightning.style.animationDirection = duration + "s";
+    lightning.style.animationDuration = duration + "s";
 
     weatherLayer.appendChild(lightning);
 }
@@ -692,6 +693,23 @@ function drawFlowers() {
 
         let flowerSize = 64 * displaySize;
 
+        // highlight the current visitor's flowers
+        let userName = localStorage.getItem("visitorName");
+
+        if (userName && f.name === userName.trim()) {
+            push();
+
+            noStroke();
+
+            fill(255, 245, 220, 80);
+            ellipse(f.x, f.y + 18, 95 * f.size, 45 * f.size);
+
+            fill(255, 235, 180, 40);
+            ellipse(f.x, f.y + 18, 120 * f.size, 55 * f.size);
+
+            pop();
+        }
+
         //draw the flower with its own growth
         let flowerImg = flowerImages[f.feeling];
 
@@ -810,8 +828,26 @@ function loadEmotion(feeling = "All") {
             }
             console.log("Unique emotions:", uniqueEmotions.length);
 
-            //randomly select up to 200 unique emotions
-            let displayEmotions = shuffle(uniqueEmotions).slice(0, 200);
+            let userName = localStorage.getItem("visitorName");
+
+            let myFlowers = [];
+            let otherFlowers = [];
+
+            // separate my flowers and other people's flowers
+            for (let emotion of uniqueEmotions) {
+
+                if (emotion.name === userName) {
+                    myFlowers.push(emotion);
+                } else {
+                    otherFlowers.push(emotion);
+                }
+            }
+
+            // shuffle other people's flowers
+            otherFlowers = shuffle(otherFlowers);
+
+            // put my flowers first
+            let displayEmotions = myFlowers.concat(otherFlowers).slice(0, 200);
 
 
             console.log("display emotions", displayEmotions.length);
@@ -848,6 +884,7 @@ function loadEmotion(feeling = "All") {
 
                     //restore the emotion information
                     isEmotionFlower: true,
+                    name: emotion.name || "",
                     feeling: emotion.feeling,
                     intensity: intensity,
                     note: emotion.note || "",

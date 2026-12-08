@@ -55,15 +55,6 @@ function preload() {
 
 }
 
-//set the flower color
-let flowerColor = ['#F5C0F0',
-    '#818cee',
-    '#bfa2e8',
-    '#A9D8CF',
-    '#e79d98',
-    '#A9E5B1'];
-
-
 /**
  * SETUP 
  * create the canvas and generate 30 flowers with random properties.
@@ -88,10 +79,7 @@ function setup() {
             size: random(0.8, 1.3),
             swayOffset: random(360),
             swaySpeed: random(0.6, 1.0),
-            //give each flower a random height,color,petals
             y: random(180, 300),
-            color: random(flowerColor),
-            petalCount: int(random(7, 13)),
         });
     }
 }
