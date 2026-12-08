@@ -15,6 +15,11 @@ Nature was an important source of inspiration for my visual design. I associate 
 
 Through this project, I hope to create a welcoming experience instead of presenting emotional records only through numbers or charts. The soft colors, moving flowers, and changing weather are intended to make the garden feel alive. Emotion Garden is not designed to diagnose mental health conditions or replace professional support. Instead, it offers a creative way to express emotions, reflect on past experiences, and recognize shared feelings. I hopw users can understadn that difficult emotions are also natural part of life and they every feeling deserves a place to grow.
 
+### AI Assistance
+
+When creating the bend animation for my pixel art flowers, I first used sin() to make the flowers sway. However, the entire flower moved from side to side, making it look like it was floating in the air. I then tried shearX(), but the movement looked more like a swing than a natural bending motion. ChatGPT suggested using image slicing to solve this problem. I studied Jeff Thompson's example and combined image slicing 
+with sin() to create a more natural bending animation. I also used ChatGPT to help me debug my code and understand programming concepts.
+
 ## Project Screenshots
 
 1. Home Page
@@ -27,6 +32,7 @@ Through this project, I hope to create a welcoming experience instead of present
 ![Personal_Emotion_Garden](./screenshots/mygarden.png)
 
 4. Weather Visualization
+
 | Sunny — Happy | Rainy — Sad |
 | :---: | :---: |
 | ![Sunny](screenshots/sunny.png) | ![Rainy](screenshots/rainy.png) |
@@ -41,7 +47,6 @@ Through this project, I hope to create a welcoming experience instead of present
 | :---: | :---: |
 | ![Stormy](screenshots/stormy.png) | ![Sunrise](screenshots/sunrise.png) |
 | Heavy rain and lightning represent anger. | Warm morning light represents hope. |
-## References and Resources 
 
 # Course Readings
 
@@ -50,10 +55,14 @@ Onuoha, Mimi. (2016). The Point of Collection. Data & Society.
 Steyerl, Hito. (2016). A Sea of Data: Apophenia and Pattern (Mis-)Recognition. e-flux Journal, Issue 72.
 
 # Visual References
-
 [flowers by son](https://editor.p5js.org/son/sketches/SkJJxG2Cm) — Reference for creating flowers using simple shapes in p5.js. 
 
 [moving-grass by maileenb](https://editor.p5js.org/maileenb/sketches/Dlyu4Sp6v) — Reference for gentle plant movement.
 
+-[CP1 - Getting Portions of an Image](https://editor.p5js.org/jeffThompson/sketches/oLiww5UE9) - Reference for  divide an image into horizontal slices 
+
+-[Fractal Trees - L-System](https://editor.p5js.org/codingtrain/sketches/QmTx-Y_UP) - Reference for L-System and Turtle Graphics
+
+- [Aseprite](https://www.aseprite.org/) - create the pixel art flowers, leaves, and grass tiles for my Emotion Garden.
 
 
